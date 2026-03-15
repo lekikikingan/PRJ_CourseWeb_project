@@ -4,10 +4,13 @@
  */
 package controller;
 
+import dao.CourseListDAO;
 import dao.LoginDAO;
+import dto.Course;
 import dto.User;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.List;
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -41,6 +44,9 @@ public class LoginController extends HttpServlet {
             if (udto != null) {
                 URL = "dashboard.jsp";
                 request.getSession().setAttribute("User", udto);
+                CourseListDAO courseDAO = new CourseListDAO();
+                List<Course> list = courseDAO.getAllCourses();
+                request.setAttribute("COURSE_LIST", list);
             } else {
                 URL = "login.jsp"; 
                 request.setAttribute("errorMessage", "Email hoặc mật khẩu không đúng!");

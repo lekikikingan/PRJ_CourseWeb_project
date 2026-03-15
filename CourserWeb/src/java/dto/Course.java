@@ -10,7 +10,7 @@ import java.sql.Date;
  *
  * @author Windows
  */
-public class CourseListDTO {
+public class Course {
     /*[InstructorID]
       ,[CategoryID]
       ,[Title]
@@ -30,8 +30,9 @@ public class CourseListDTO {
     private Date createdAt;
     private Date updateAt;
     private String status;
+    private String thumbnailUrl;
 
-    public CourseListDTO(String courseID, String instructorID, String categoryID, String title, String description, Double price, Date createdAt, Date updateAt, String status) {
+    public Course(String courseID, String instructorID, String categoryID, String title, String description, Double price, Date createdAt, Date updateAt, String status, String thumbnailUrl) {
         this.courseID = courseID;
         this.instructorID = instructorID;
         this.categoryID = categoryID;
@@ -41,9 +42,16 @@ public class CourseListDTO {
         this.createdAt = createdAt;
         this.updateAt = updateAt;
         this.status = status;
+        this.thumbnailUrl = thumbnailUrl;
     }
 
-    
+    public String getThumbnailUrl() {
+        return thumbnailUrl;
+    }
+
+    public void setThumbnailUrl(String thumbnailUrl) {
+        this.thumbnailUrl = thumbnailUrl;
+    }
 
     public String getCourseID() {
         return courseID;

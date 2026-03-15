@@ -5,24 +5,39 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ include file="header.jsp"%>
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
-    </head>
-    <body>
-        <h1>LOGIN</h1>
-        <%-- action="MainController": request MainController để yêu cầu xử lí  --%>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập Tài Khoản</title>
+    <link rel="stylesheet" href="<%= request.getContextPath()%>/mystyle.css">
+</head>
+<body>
+<div class="login-page-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="brand-logo-placeholder">LOGO</div>
+            <h1>Login</h1>
+        </div>
+        <c:if test="${not empty errorMessage}">
+        <div class="error-message">
+            <c:out value="${errorMessage}" />
+        </div>
+        </c:if>
         <form action="MainController" method="post" onsubmit="return validateForm()">
-            <p><input type="text" id="email" name="email" placeholder="Email">
-                <small id="emailError" style="color: #e74c3c" ></small>
-            </p>
-            <p><input type="password" id="password" name="password" placeholder="Password">
-                <small id="passwordError" style="color: #e74c3c" ></small>
-            </p>
-            <p><input type="submit" value="login" name="action"></p>
-            <%-- biến action có value là login  --%>
+            <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="text" id="email" name="email" class="form-input" value="${param.email}">
+                <small id="emailError" style="color: #e74c3c"></small>
+            </div>
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-input">
+                <small id="passwordError" style="color: #e74c3c"></small>
+            </div>
+            <button type="submit" value="login" name="action" class="btn-primary">Đăng Nhập</button>
         </form>
         <script>
             function validateForm() {

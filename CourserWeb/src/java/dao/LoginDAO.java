@@ -40,8 +40,8 @@ public class LoginDAO {
                 );
 
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (ClassNotFoundException | java.sql.SQLException e) {
+            System.out.println("Error in getUserByEmail: " + e.getMessage());
         }
 
         return user;

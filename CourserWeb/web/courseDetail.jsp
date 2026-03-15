@@ -1,0 +1,43 @@
+<%--
+  Created by IntelliJ IDEA.
+  User: lengan
+  Date: 3/13/26
+  Time: 10:50 PM
+  To change this template use File | Settings | File Templates.
+--%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ include file="header.jsp" %>
+<html>
+<head>
+    <title>Course Detail</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/mystyle.css">
+</head>
+<body>
+
+<c:set var="course" value="${requestScope.COURSE_DETAIL}" />
+<c:if test="${not empty course}">
+    <div class="subject-list">
+        <div class="subject-card">
+            <div class="subject-card-body">
+                <h2 class="subject-title"><c:out value="${course.title}"/></h2>
+                <p class="muted"><c:out value="${course.description}"/></p>
+                <p class="muted">Instructor: <c:out value="${course.instructorID}"/></p>
+                <p class="muted">Category: <c:out value="${course.categoryID}"/></p>
+                <p class="muted">Created: <c:out value="${course.createdAt}"/></p>
+                <p class="muted">Updated: <c:out value="${course.updateAt}"/></p>
+                <p class="muted">Status: <c:out value="${course.status}"/></p>
+                <p class="muted">Price: $<c:out value="${course.price}"/></p>
+                <c:if test="${not empty course.thumbnailUrl}">
+                    <img src="${course.thumbnailUrl}" alt="Course Thumbnail" style="width:100%;border-radius:8px;margin-top:16px;">
+                </c:if>
+            </div>
+            <div class="subject-card-actions">
+                <a href="${pageContext.request.contextPath}/MainController?action=enroll" class="btn">Enroll</a>
+            </div>
+        </div>
+    </div>
+</c:if>
+
+</body>
+</html>

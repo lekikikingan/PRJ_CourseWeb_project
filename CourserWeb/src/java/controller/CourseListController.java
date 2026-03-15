@@ -5,9 +5,8 @@
 package controller;
 
 import dao.CourseListDAO;
-import dto.CourseListDTO;
+import dto.Course;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.List;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -34,10 +33,19 @@ public class CourseListController extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         try {
             CourseListDAO courseDAO = new CourseListDAO();
-            List<CourseListDTO> list = courseDAO.getAllCourses();
-
-            request.setAttribute("COURSE_LIST", list);
-            request.getRequestDispatcher("CourseList.jsp").forward(request, response);
+            List<Course> list = courseDAO.getAllCourses();
+            if(list == null){
+                String errorMessage = "Failed to retrieve courses.";
+                request.setAttribute("ERROR_MESSAGE", errorMessage);
+            }else{
+                if(list.isEmpty()){
+                    String errorMessage = "No courses available.";
+                    request.setAttribute("ERROR_MESSAGE", errorMessage);
+                }else{
+                    request.setAttribute("COURSE_LIST", list);
+                    request.getRequestDispatcher("home.jsp").forward(request, response);
+                }
+            }
 
         } catch (Exception e) {
             e.printStackTrace();

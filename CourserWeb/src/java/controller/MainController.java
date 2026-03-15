@@ -24,7 +24,7 @@ public class MainController extends HttpServlet {
             }
             switch(ac){
                 case "HOME":
-                    url="login.jsp";
+                    url="CourseListController";
                     break;
                 case "login":
                     url="LoginController"; //forward den LoginController de xu ly
@@ -35,6 +35,9 @@ public class MainController extends HttpServlet {
                 case "logout":
                     url="LogoutController"; //forward den LogoutController de xu ly
                     break;
+                case "view":
+                    url="ViewCourseDetail"; //forward den ViewCourseDetail de xu ly
+                    break;
             }
         }catch(Exception e){
             e.printStackTrace();
@@ -42,6 +45,9 @@ public class MainController extends HttpServlet {
         finally{
             try{
                 request.getRequestDispatcher(url).forward(request, response);
+                // url là đường dẫn đến servlet hoặc trang JSP mà bạn muốn chuyển tiếp đến sau khi xử lý action
+                //vd url là "LoginController" để chuyển tiếp đến servlet LoginController, hoặc "home.jsp" để chuyển tiếp đến trang home.jsp
+                // mỗi servlet sẽ có 1 đường dẫn riêng, bạn cần đảm bảo rằng đường dẫn này phải đúng với URL pattern đã được định nghĩa trong servlet đó
             }catch(Exception e){
                 e.printStackTrace();
             }

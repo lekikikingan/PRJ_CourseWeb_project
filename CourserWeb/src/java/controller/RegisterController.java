@@ -64,7 +64,7 @@ public class RegisterController extends HttpServlet {
 
                 boolean success = dao.insertRegister(u);
                 if(success){
-                    //Mo trang dashboard.jsp
+                    //Mo trang home.jsp
                     HttpSession session = request.getSession();
                     session.setAttribute("User", u);
                     request.getRequestDispatcher("dashboard.jsp").forward(request, response);

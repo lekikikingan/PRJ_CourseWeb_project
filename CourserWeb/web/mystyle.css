@@ -471,3 +471,55 @@ main {
     font-size: 0.95rem;
   }
 }
+
+.subject-list {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.subject-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    padding: 32px;
+    max-width: 480px;
+    width: 100%;
+}
+
+.subject-card-body {
+    margin-bottom: 24px;
+}
+
+.subject-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #2c3e50;
+}
+
+.muted {
+    color: #7f8c8d;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.subject-card-actions {
+    text-align: right;
+}
+
+.btn {
+    background: #2980b9;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #1abc9c;
+}
