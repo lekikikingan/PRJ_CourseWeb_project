@@ -38,6 +38,12 @@ public class MainController extends HttpServlet {
                 case "view":
                     url="ViewCourseDetail"; //forward den ViewCourseDetail de xu ly
                     break;
+                case "enroll":
+                    url="EnrollController"; //forward den EnrollController de xu ly
+                    break;
+                case "my-learning":
+                    url="EnrolledCouresListController"; //forward den EnrolledCoursesController de xu ly
+                    break;
             }
         }catch(Exception e){
             e.printStackTrace();

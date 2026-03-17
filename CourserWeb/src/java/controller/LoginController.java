@@ -42,11 +42,8 @@ public class LoginController extends HttpServlet {
 
             String URL = "";
             if (udto != null) {
-                URL = "dashboard.jsp";
+                URL = "MainController?action=my-learning";
                 request.getSession().setAttribute("User", udto);
-                CourseListDAO courseDAO = new CourseListDAO();
-                List<Course> list = courseDAO.getAllCourses();
-                request.setAttribute("COURSE_LIST", list);
             } else {
                 URL = "login.jsp"; 
                 request.setAttribute("errorMessage", "Email hoặc mật khẩu không đúng!");

@@ -17,7 +17,7 @@ public class LogoutController extends HttpServlet {
             HttpSession session = request.getSession(false); // Lấy session hiện tại, nếu không tồn tại thì trả về null
             if (session != null) {
                 session.invalidate(); // Hủy session để đăng xuất
-                response.sendRedirect("home.jsp"); // Chuyển hướng về trang home sau khi đăng xuất
+                response.sendRedirect("MainController?action=HOME"); // Chuyển hướng về trang home sau khi đăng xuất
             }
         } catch (IOException e) {
             System.out.println("Error in LogoutController: " + e.getMessage());

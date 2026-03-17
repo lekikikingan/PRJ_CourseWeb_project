@@ -1,0 +1,52 @@
+package dao;
+
+import dto.EnrolledCourse;
+import utils.DBUtils;
+import java.sql.Date;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+
+public class EnrollmentDAO {
+    public ArrayList<EnrolledCourse> getEnrolledCoursesByUserID(Integer userID) {
+        ArrayList<EnrolledCourse> enrolledList = new ArrayList<>();
+        EnrolledCourse course = new EnrolledCourse();
+        String sql = "  SELECT [EnrollmentID],[UserID], e.[CourseID],[EnrollmentDate],[ProgressPercent] ,[IsCompleted],\n" +
+                "[CompletedAt], [InstructorID],[CategoryID] , [Title], [Description], [Price],[ThumbnailURL],[Status],\n" +
+                "[CreatedAt], [UpdatedAt]\n" +
+                "  FROM Courses as c JOIN Enrollments as e ON c.CourseID = e.CourseID\n" +
+                "  WHERE UserID = ?";
+        try (Connection cn = DBUtils.getConnection(); PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setInt(1, Integer.parseInt(String.valueOf(userID)));
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                String enrollmentID = rs.getString("EnrollmentID");
+                String courseID = rs.getString("CourseID");
+                LocalDate enrollmentDate = rs.getObject("EnrollmentDate", LocalDate.class);
+                String progressPercent = rs.getString("ProgressPercent");
+                Boolean isCompleted = rs.getBoolean("IsCompleted");
+                LocalDateTime completedAt = rs.getObject("CompletedAt", LocalDateTime.class);
+                String instructorID = rs.getString("InstructorID");
+                String categoryID = rs.getString("CategoryID");
+                String title = rs.getString("Title");
+                String description = rs.getString("Description");
+                String price = rs.getString("Price");
+                String thumbnailURL = rs.getString("ThumbnailURL");
+                String status = rs.getString("Status");
+                LocalDate createdAt = rs.getObject("CreatedAt", LocalDate.class);
+                LocalDate updatedAt = rs.getObject("UpdatedAt", LocalDate.class);
+
+                course = new EnrolledCourse(enrollmentID, String.valueOf(userID), courseID, enrollmentDate, Double.parseDouble(progressPercent), isCompleted, completedAt, instructorID, categoryID, title, description, Double.parseDouble(price), thumbnailURL, status, createdAt, updatedAt);
+
+                enrolledList.add(course);
+            }
+        } catch (ClassNotFoundException | SQLException e) {
+            System.out.println("Error in getEnrolledCoursesByUserID: " + e.getMessage());
+        }
+        return enrolledList;
+    }
+}

@@ -22,8 +22,6 @@
             <div class="subject-card-body">
                 <h2 class="subject-title"><c:out value="${course.title}"/></h2>
                 <p class="muted"><c:out value="${course.description}"/></p>
-                <p class="muted">Instructor: <c:out value="${course.instructorID}"/></p>
-                <p class="muted">Category: <c:out value="${course.categoryID}"/></p>
                 <p class="muted">Created: <c:out value="${course.createdAt}"/></p>
                 <p class="muted">Updated: <c:out value="${course.updateAt}"/></p>
                 <p class="muted">Status: <c:out value="${course.status}"/></p>
@@ -33,8 +31,11 @@
                 </c:if>
             </div>
             <div class="subject-card-actions">
-                <a href="${pageContext.request.contextPath}/MainController?action=enroll" class="btn">Enroll</a>
+                <a href="${pageContext.request.contextPath}/MainController?action=enroll&courseID=${course.courseID}" class="btn">Enroll</a>
             </div>
+            <c:if test="${not empty requestScope.ERROR_MESSAGE}">
+                <p style="color: red;">${requestScope.ERROR_MESSAGE}</p>
+            </c:if>
         </div>
     </div>
 </c:if>

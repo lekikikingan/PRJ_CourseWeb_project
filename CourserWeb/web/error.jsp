@@ -10,9 +10,11 @@
 <%@ include file="header.jsp" %>
 <html>
 <head>
-    <title>Title</title>
+    <title>ERROR</title>
 </head>
 <body>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/mystyle.css">
     <c:if test="${not empty requestScope.ERROR_MESSAGE}">
         <p style="color: red;">${requestScope.ERROR_MESSAGE}</p>
     </c:if>

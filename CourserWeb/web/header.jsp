@@ -8,7 +8,7 @@
                 <li><a href="<%= request.getContextPath() %>/MainController?action=HOME">Home</a></li>
                 <c:if test="${not empty sessionScope.User}">
 
-                    <li><a href="<%= request.getContextPath() %>/dashboard.jsp">My Learning</a></li>
+                    <li><a href="<%= request.getContextPath() %>/MainController?action=mylearning">My Learning</a></li>
                     <li><a href="<%= request.getContextPath() %>/MainController?action=logout">Logout</a></li>
                 </c:if>
                 <c:if test="${empty sessionScope.User}">
