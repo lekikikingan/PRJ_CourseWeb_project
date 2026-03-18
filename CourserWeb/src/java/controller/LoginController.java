@@ -42,8 +42,12 @@ public class LoginController extends HttpServlet {
 
             String URL = "";
             if (udto != null) {
-                URL = "MainController?action=my-learning";
                 request.getSession().setAttribute("User", udto);
+                if(udto.getRoleID() == 1){
+                    URL = "MainController?action=adminDashboard";
+                } else {
+                    URL = "MainController?action=my-learning";
+                }
             } else {
                 URL = "login.jsp"; 
                 request.setAttribute("errorMessage", "Email hoặc mật khẩu không đúng!");

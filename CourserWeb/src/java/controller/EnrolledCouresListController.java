@@ -18,6 +18,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Show all courses that the user has enrolled in, only show courses with status = OPEN
+ * Status Open means the course is available for enrollment, while Closed means the course is not available for enrollment.
+ * The controller will check if the user is logged in, if the user has enrolled in any courses, and if the enrolled courses are still open.
+ * If the user is not logged in, it will redirect to the login page.
+ * If the uset enroll the course that it's already enrolled, it will display an error message on the dashboard. - Not yet
+ * If the enrolled courses are still open, it will display the list of enrolled courses on the dashboard.
+ */
 @WebServlet(name="EnrolledCouresListController", urlPatterns={"/EnrolledCouresListController"})
 public class EnrolledCouresListController extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)

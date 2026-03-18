@@ -4,6 +4,11 @@ import java.sql.Date;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * This class represents an enrolled course for a user, containing information about the enrollment, course details, and progress.
+ * Field scope will scale up in the future when we need to add more features like course reviews, certificates, etc.
+ * @author Kim Ngan
+ */
 public class EnrolledCourse {
 
     private String enrollmentID;

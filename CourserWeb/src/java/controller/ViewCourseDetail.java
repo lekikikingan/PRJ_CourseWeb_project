@@ -17,6 +17,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+/**
+ * This class handles the request to view the details of a specific course.
+ * It retrieves the course ID from the request parameters,
+ * fetches the course details from the database using the CourseListDAO, and forwards the information to a JSP page for display.
+ * If the course is not found, it forwards an error message to an error page.
+ */
 @WebServlet(name="ViewCourseDetail", urlPatterns={"/ViewCourseDetail"})
 public class ViewCourseDetail extends HttpServlet {
 

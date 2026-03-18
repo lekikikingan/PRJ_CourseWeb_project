@@ -14,11 +14,17 @@ import javax.naming.spi.DirStateFactory;
 import utils.DBUtils;
 
 /**
- *
+ * This class is responsible for managing user-related database operations,
+ * such as retrieving user information, adding new users, updating existing users, and deleting users.
+ * It provides methods to perform these operations on the Users table in the database.
  * @author Windows
  */
 public class UserManagerDAO {
 
+    /**
+     * This method retrieves all users from the database and returns them as a list of User objects.
+     * @return a list of User objects representing all users in the database. If there are no users, it returns an empty list.
+     */
     public List<User> getAllUser() {
         List<User> list = new ArrayList<>();
         String sql = "SELECT * FROM Users";
@@ -51,6 +57,11 @@ public class UserManagerDAO {
 
     }
 
+    /**
+     * This method retrieves a user from the database based on their unique ID
+     * @param id
+     * @return a User object representing the user with the specified ID. If no user is found with the given ID, it returns null.
+     */
     public User getUserByID(int id) {
         User user = null;
         String sql = "SELECT * FROM Users WHERE UserID=?";
@@ -83,6 +94,10 @@ public class UserManagerDAO {
         return user;
     }
 
+    /**
+     * This method adds a new user to the database by inserting their information into the Users table.
+     * @param user
+     */
     public void addUser(User user) {
         String sql = "INSERT INTO Users(RoleID,Email,PhoneNumber,PasswordHash,FirstName,LastName,IsActive) VALUES(?,?,?,?,?,?,1)";
         try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareCall(sql)) {
@@ -100,6 +115,11 @@ public class UserManagerDAO {
         }
     }
 
+    /**
+     * This method updates the information of an existing user in the database based on their unique ID.
+     * It modifies the user's role, email, phone number, first name, last name, and active status.
+     * @param user
+     */
     public void updateUser(User user) {
         String sql = "UPDATE Users SET RoleID=?, Email=?, PhoneNumber=?, FirstName=?, LastName=?, IsActive=? WHERE UserID=?";
         try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareStatement(sql)) {
@@ -117,7 +137,11 @@ public class UserManagerDAO {
             e.printStackTrace();
         }
     }
-    
+
+    /**
+     * This method deletes a user from the database by setting their active status to false (IsActive=0) based on their unique ID.
+     * @param id
+     */
     public void deleteUser(int id){
         String sql = "UPDATE Users SET IsActive=0 WHERE UserID=?";
         try(Connection cn = DBUtils.getConnection(); PreparedStatement ps = cn.prepareStatement(sql)) {

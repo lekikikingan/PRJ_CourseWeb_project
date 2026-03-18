@@ -14,8 +14,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 /**
- *
- * @author Windows
+ * Show all courses on home page, only show courses with status = OPEN
+ * Status Open means the course is available for enrollment, while Closed means the course is not available for enrollment.
+ * 
  */
 public class CourseListController extends HttpServlet {
 

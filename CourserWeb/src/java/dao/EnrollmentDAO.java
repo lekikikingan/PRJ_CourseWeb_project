@@ -11,7 +11,18 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+/**
+ * This class is responsible for handling database operations related to course enrollments, such as retrieving the list of courses a user is enrolled in.
+ * It provides a method to get enrolled courses by user ID.
+ * @author Kim Ngan
+ */
 public class EnrollmentDAO {
+    /**
+     * This method retrieves a list of courses that a user is enrolled in based on their user ID.
+     * It performs a SQL query to join the Courses and Enrollments tables, filtering by the specified user ID.
+     * @param userID
+     * @return an ArrayList of EnrolledCourse objects representing the courses the user is enrolled in. If the user is not enrolled in any courses, it returns an empty list.
+     */
     public ArrayList<EnrolledCourse> getEnrolledCoursesByUserID(Integer userID) {
         ArrayList<EnrolledCourse> enrolledList = new ArrayList<>();
         EnrolledCourse course = new EnrolledCourse();

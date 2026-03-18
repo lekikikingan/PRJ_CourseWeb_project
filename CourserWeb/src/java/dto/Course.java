@@ -44,6 +44,9 @@ public class Course {
         this.status = status;
         this.thumbnailUrl = thumbnailUrl;
     }
+    public Course(){
+
+    }
 
     public String getThumbnailUrl() {
         return thumbnailUrl;

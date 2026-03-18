@@ -44,6 +44,9 @@ public class MainController extends HttpServlet {
                 case "my-learning":
                     url="EnrolledCouresListController"; //forward den EnrolledCoursesController de xu ly
                     break;
+                case "admin":
+                    url="AdminDashboardController"; //forward den AdminDashboardController de xu ly
+                    break;
             }
         }catch(Exception e){
             e.printStackTrace();
