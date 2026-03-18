@@ -13,6 +13,9 @@
         <title>JSP Page</title>
     </head>
     <body>
+    <c:if test="${not empty requestScope.ERROR}">
+        <p style="color: red;">${requestScope.ERROR}</p>
+    </c:if>
         <table border="1">
 
             <tr>

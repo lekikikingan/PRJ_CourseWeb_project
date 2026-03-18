@@ -40,10 +40,12 @@ public class CourseListController extends HttpServlet {
             if(list == null){
                 String errorMessage = "Failed to retrieve courses.";
                 request.setAttribute("ERROR_MESSAGE", errorMessage);
+                request.getRequestDispatcher("error.jsp").forward(request, response);
             }else{
                 if(list.isEmpty()){
                     String errorMessage = "No courses available.";
-                    request.setAttribute("ERROR_MESSAGE", errorMessage);
+                    request.setAttribute("ERROR", errorMessage);
+                    request.getRequestDispatcher("home.jsp").forward(request, response);
                 }else{
                     request.setAttribute("COURSE_LIST", list);
                     request.getRequestDispatcher("home.jsp").forward(request, response);

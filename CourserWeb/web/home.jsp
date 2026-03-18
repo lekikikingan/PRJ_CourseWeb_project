@@ -16,7 +16,9 @@
 <body>
 <meta charset="UTF-8">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/mystyle.css">
-
+<c:if test="${requestScope.ERROR}">
+    <p style="color: red;">${requestScope.ERROR}</p>
+</c:if>
 <c:set var="user" value="${sessionScope.User}" />
 <c:set var="courseList" value="${requestScope.COURSE_LIST}" />
 <c:if test="${not empty requestScope.ERROR_MESSAGE}">

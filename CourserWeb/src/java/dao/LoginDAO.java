@@ -32,11 +32,12 @@ public class LoginDAO {
                         rs.getString("FirstName"),
                         rs.getString("LastName"),
                         rs.getString("PhoneNumber"),
-                        rs.getString("AvatarUrl"),
+                        rs.getString("AvatarURL"),
                         rs.getBoolean("IsEmailVerified"),
                         rs.getBoolean("IsActive"),
                         rs.getObject("CreatedAt", java.time.LocalDateTime.class),
-                        rs.getObject("LastLogin", java.time.LocalDateTime.class)
+                        rs.getObject("LastLogin", java.time.LocalDateTime.class),
+                        rs.getObject("DayOfBirth", java.time.LocalDate.class)
                 );
 
             }

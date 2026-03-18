@@ -10,6 +10,7 @@ package dto;
  */
 import java.time.LocalDateTime; // Dùng cho DATETIME2
 import java.time.LocalDate;     // Dùng cho DATE
+import java.util.Date;
 
 public class User {
     // 1. Mapping các cột IDENTITY/PK
@@ -30,10 +31,11 @@ public class User {
     private Boolean isEmailVerified;
     private Boolean isActive;
     private LocalDateTime createdAt;
-    private LocalDateTime lastLogin; 
+    private LocalDateTime lastLogin;
+    private LocalDate dateOfBirth; // Nếu cần thêm trường này
 public User(){}
 
-    public User(Integer userId, String email, String passwordHash, int roleID, String firstName, String lastName, String phoneNumber, String avatarUrl, Boolean isEmailVerified, Boolean isActive, LocalDateTime createdAt, LocalDateTime lastLogin) {
+    public User(Integer userId, String email, String passwordHash, int roleID, String firstName, String lastName, String phoneNumber, String avatarUrl, Boolean isEmailVerified, Boolean isActive, LocalDateTime createdAt, LocalDateTime lastLogin, LocalDate dateOfBirth) {
         this.userId = userId;
         this.email = email;
         this.passwordHash = passwordHash;
@@ -46,7 +48,11 @@ public User(){}
         this.isActive = isActive;
         this.createdAt = createdAt;
         this.lastLogin = lastLogin;
+        this.dateOfBirth = dateOfBirth;
     }
+//Constructor full: có thêm dateOfBirth và address nếu cần
+
+
 
     public Integer getUserId() {
         return userId;
@@ -143,4 +149,14 @@ public User(){}
     public void setLastLogin(LocalDateTime lastLogin) {
         this.lastLogin = lastLogin;
     }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+
 }

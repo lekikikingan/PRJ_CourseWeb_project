@@ -63,7 +63,7 @@ public class UpdateCourseController extends HttpServlet {
             if(dao.updateCourse(newCourse)){
                 response.sendRedirect("MainController?action=AdminManageCourses");
             }else{
-                request.setAttribute("MESSAGE", "Failed to update course. Please try again.");
+                request.setAttribute("ERROR_MESSAGE", "Failed to update course. Please try again.");
                 request.getRequestDispatcher("error.jsp").forward(request, response);
             }
 

@@ -34,13 +34,14 @@ public class AdminManagementUsersController extends HttpServlet {
             List<User> list = dao.getAllUser();
 
             if(list==null){
-                request.setAttribute("MESSAGE", "Failed to retrieve user list. Please try again.");
+                request.setAttribute("ERROR_MASSAGE", "Failed to retrieve user list. Please try again.");
                 request.getRequestDispatcher("error.jsp").forward(request, response);
             }else{
                 if(list.isEmpty()){
-                    request.setAttribute("MESSAGE", "No users available.");
+                    request.setAttribute("ERROR", "No users available.");
                     request.getRequestDispatcher("users-management.jsp").forward(request, response);
                 }else{
+
                     request.setAttribute("USER_LIST", list);
                     request.getRequestDispatcher("users-management.jsp").forward(request, response);
                 }

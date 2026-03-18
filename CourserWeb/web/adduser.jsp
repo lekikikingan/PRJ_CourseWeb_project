@@ -38,12 +38,18 @@
             <input type="text" name="lastName">
             <br>
 
+            Day of Birth:
+            <input type="date" name="dayofbirth">
+            <br>
+
             Role:
             <input type="number" name="roleID">
             <br>
 
             <input type="submit" value="Add User" name="action">
-
+            <c:if test="${not empty requestScope.ERROR}">
+                <p style="color: red;">${requestScope.ERROR}</p>
+            </c:if>
         </form>>
     </body>
 </html>

@@ -5,7 +5,8 @@
   Time: 10:38 PM
   To change this template use File | Settings | File Templates.
 --%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%> <%-- avoid errot font --%>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <%-- avoid errot font --%>
 <%@ include file="header.jsp" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
@@ -13,7 +14,6 @@
     <title>Dashboard</title>
 </head>
 <body>
-<meta charset="UTF-8">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/mystyle.css">
 
 <div class="dashboard-container">
@@ -24,7 +24,22 @@
         </c:if>
     </div>
 
-
+<c:if test="${not empty requestScope.ERROR}">
+    <div class="error-message">
+        <p style="color: #dc3545; font-weight: bold;">
+            <c:out value="${requestScope.ERROR}"/>
+        </p>
+    </div>
+</c:if>
+    <c:if test="${not empty requestScope.SUCCESS_MESSAGE}">
+        <div class="success-message">
+            <p style="color: #28a745; font-weight: bold;">
+                <c:out value="${requestScope.SUCCESS_MESSAGE}"/>
+            </p>
+        </div>
+</div>
+</c:if>
+    <a href="change-profile.jsp">update-profile</a>
     <div class="enrolled-section">
         <h2>My Courses</h2>
 

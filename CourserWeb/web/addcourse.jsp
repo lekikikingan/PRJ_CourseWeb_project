@@ -6,7 +6,7 @@
 
 <%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%> <%-- avoid errot font --%>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <%-- avoid errot font --%>
-
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
     <head>
@@ -14,6 +14,7 @@
         <title>JSP Page</title>
     </head>
     <body>
+
         <form action="MainController" method="post">
 
             Instructor ID: <input type="text" name="instructorID"><br>
@@ -35,7 +36,9 @@
             </select>
 
             <input type="submit" value="Add Course" name="action">
-
+            <c:if test="${not empty requestScope.ERROR}">
+                <p style="color: red;">${requestScope.ERROR}</p>
+            </c:if>
         </form>
     </body>
 </html>

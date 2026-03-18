@@ -42,6 +42,7 @@ public class AddUserController extends HttpServlet {
             String password = request.getParameter("password");
             String firstName = request.getParameter("firstName");
             String lastName = request.getParameter("lastName");
+            String dayOfBirth = request.getParameter("dayOfBirth");
 
             User user = new User();
             user.setRoleID(roleID);
@@ -50,17 +51,18 @@ public class AddUserController extends HttpServlet {
             user.setPasswordHash(password);
             user.setFirstName(firstName);
             user.setLastName(lastName);
+            user.setDateOfBirth(java.time.LocalDate.parse(dayOfBirth));
 
             UserManagerDAO dao = new UserManagerDAO();
             if(!dao.addUser(user)){
-                request.setAttribute("Error", "Failed to add user!");
+                request.setAttribute("ERROR", "Failed to add user!");
                 request.getRequestDispatcher("adduser.jsp").forward(request, response);
              }else{
                 response.sendRedirect("MainController?action=AdminManageUsers");
             }
         }catch (Exception e){
-            request.setAttribute("Error", "Failed to add user!");
-            request.getRequestDispatcher("adduser.jsp").forward(request, response);
+            request.setAttribute("ERROR","System failed");
+            request.getRequestDispatcher("error.jsp").forward(request, response);
             e.printStackTrace();
         }
     }

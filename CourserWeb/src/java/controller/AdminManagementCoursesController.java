@@ -43,11 +43,11 @@ public class AdminManagementCoursesController extends HttpServlet {
             List<Course> list = dao.getAllCoursesByAdmin();
 
             if(list==null){
-                request.setAttribute("MESSAGE", "Failed to retrieve course list. Please try again.");
+                request.setAttribute("ERROR_MASSAGE", "Failed to retrieve course list. Please try again.");
                 request.getRequestDispatcher("error.jsp").forward(request, response);
             }else{
                 if(list.isEmpty()){
-                    request.setAttribute("MESSAGE", "No courses available.");
+                    request.setAttribute("ERROR", "No courses available.");
                     request.getRequestDispatcher("courses-management.jsp").forward(request, response);
                 }else{
                     request.setAttribute("COURSE_LIST", list);

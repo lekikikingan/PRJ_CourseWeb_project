@@ -37,6 +37,7 @@ public class CourseListDAO {
                 "      ,[Status]\n" +
                 "      ,[CreatedAt]\n" +
                 "      ,[UpdatedAt]\n" +
+
                 "  FROM [CourseWebDB].[dbo].[Courses]" +
                 " WHERE Status = 'OPEN'";
 

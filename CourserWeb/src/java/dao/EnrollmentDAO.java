@@ -30,7 +30,7 @@ public class EnrollmentDAO {
                 "[CompletedAt], [InstructorID],[CategoryID] , [Title], [Description], [Price],[ThumbnailURL],[Status],\n" +
                 "[CreatedAt], [UpdatedAt]\n" +
                 "  FROM Courses as c JOIN Enrollments as e ON c.CourseID = e.CourseID\n" +
-                "  WHERE UserID = ?";
+                "  WHERE UserID = ? AND c.Status = 'OPEN'";
         try (Connection cn = DBUtils.getConnection(); PreparedStatement ps = cn.prepareStatement(sql)) {
             ps.setInt(1, Integer.parseInt(String.valueOf(userID)));
             ResultSet rs = ps.executeQuery();

@@ -41,7 +41,7 @@ public class DeleteUserController extends HttpServlet {
             if(dao.deleteUser(id)){
                 response.sendRedirect("MainController?action=AdminManageUsers");
             }else{
-                request.setAttribute("Error", "Failed to delete user!");
+                request.setAttribute("ERROR", "Failed to delete user!");
                 request.getRequestDispatcher("error.jsp").forward(request, response);
             }
         }catch (Exception e){

@@ -57,15 +57,15 @@ public class AddCourseController extends HttpServlet {
 
             CourseListDAO dao = new CourseListDAO();
             if(!dao.addCourse(course)){
-                request.setAttribute("MESSAGE", "Failed to add course. Please try again.");
+                request.setAttribute("ERROR", "Failed to add course. Please try again.");
                 request.getRequestDispatcher("addcourse.jsp").forward(request, response);
             }else{
                 response.sendRedirect("MainController?action=AdminManageCourses");
             }
 
         } catch (Exception e) {
-            request.setAttribute("MESSAGE", "Failed to add course. Please try again.");
-            request.getRequestDispatcher("addcourse.jsp").forward(request, response);
+            request.setAttribute("ERROR", "Failed system");
+            request.getRequestDispatcher("error.jsp").forward(request, response);
             e.printStackTrace();
         }
     }

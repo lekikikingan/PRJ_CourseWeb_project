@@ -5,6 +5,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 
 /**
  * Lớp này dùng để điều phối các request dựa trên tham số "action" gửi lên từ client
@@ -13,7 +14,9 @@ import java.io.IOException;
  */
 public class MainController extends HttpServlet {
 
-    public void processRequest(HttpServletRequest request, HttpServletResponse response){
+    public void processRequest(HttpServletRequest request, HttpServletResponse response) throws UnsupportedEncodingException {
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html;charset=UTF-8");
         String url="error.jsp";
         try{
             //lay value cua nut submit
@@ -74,8 +77,11 @@ public class MainController extends HttpServlet {
                 case "Update Course":
                     url="UpdateCourseController";
                     break;
-                case "update-user":
+                case "Update User":
                     url="UpdateUserController";
+                    break;
+                case "Update Profile":
+                    url="UpdateProfileController";
                     break;
 
             }

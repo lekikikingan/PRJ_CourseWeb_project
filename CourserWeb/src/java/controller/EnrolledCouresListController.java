@@ -32,8 +32,6 @@ public class EnrolledCouresListController extends HttpServlet {
             throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
-
-
         try{
         User user = (User) request.getSession().getAttribute("User");
         if (user != null) {
@@ -46,7 +44,7 @@ public class EnrolledCouresListController extends HttpServlet {
             } else {
                 if (enrolledCourses.isEmpty()) {
                     String errorMessage = "You have not enrolled in any courses.";
-                    request.setAttribute("ERROR_MESSAGE", errorMessage);
+                    request.setAttribute("ERROR", errorMessage);
                     request.getRequestDispatcher("dashboard.jsp").forward(request, response);
                 } else {
                     request.setAttribute("ENROLLED_COURSES", enrolledCourses);

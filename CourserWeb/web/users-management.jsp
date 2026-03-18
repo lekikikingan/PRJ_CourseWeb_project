@@ -9,7 +9,13 @@
     <body>
 
         <h2>User List</h2>
+        <c:if test="${not empty requestScope.ERROR}">
+            <p style="color: red;">${requestScope.ERROR}</p>
+        </c:if>
 
+        <c:if test="${not empty sessionScope .SUCCESS_MESSAGE}">
+            <p style="color: green;">${requestScope.SUCCESS}</p>
+        </c:if>
         <a href="adduser.jsp">Add User</a>
 
         <br><br>
@@ -20,6 +26,7 @@
                 <th>ID</th>
                 <th>First Name</th>
                 <th>Last Name</th>
+                <th>Date Of Birth</th>
                 <th>Email</th>
                 <th>Phone</th>
                 <th>Role</th>
@@ -36,6 +43,8 @@
                     <td>${user.firstName}</td>
 
                     <td>${user.lastName}</td>
+
+                    <td>${user.dateOfBirth}</td>
 
                     <td>${user.email}</td>
 

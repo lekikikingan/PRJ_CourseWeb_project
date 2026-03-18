@@ -17,7 +17,7 @@
         <h2>Edit User</h2>
         <c:set var="user" value="${requestScope.USER}"/>
             <c:if test="${not empty user}">
-                <form action="UpdateUserController" method="post">
+                <form action="MainController" method="post">
 
                     <input type="hidden" name="id" value="${user.userId}">
 
@@ -33,6 +33,9 @@
                     <input type="text" name="lastName" value="${user.lastName}">
                     <br><br>
 
+                    Date of Birth:
+                    <input type="date" name="dateOfBirth" value="${user.dateOfBirth}">
+                    <br><br>
                     Phone:
                     <input type="text" name="phoneNumber" value="${user.phoneNumber}">
                     <br><br>
