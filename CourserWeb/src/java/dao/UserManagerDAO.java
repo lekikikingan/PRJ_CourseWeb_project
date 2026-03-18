@@ -98,7 +98,8 @@ public class UserManagerDAO {
      * This method adds a new user to the database by inserting their information into the Users table.
      * @param user
      */
-    public void addUser(User user) {
+    public boolean addUser(User user) {
+        int result = 0;
         String sql = "INSERT INTO Users(RoleID,Email,PhoneNumber,PasswordHash,FirstName,LastName,IsActive) VALUES(?,?,?,?,?,?,1)";
         try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareCall(sql)) {
             ps.setInt(1, user.getRoleID());
@@ -113,6 +114,7 @@ public class UserManagerDAO {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return result > 0;
     }
 
     /**
@@ -120,8 +122,9 @@ public class UserManagerDAO {
      * It modifies the user's role, email, phone number, first name, last name, and active status.
      * @param user
      */
-    public void updateUser(User user) {
+    public boolean updateUser(User user) {
         String sql = "UPDATE Users SET RoleID=?, Email=?, PhoneNumber=?, FirstName=?, LastName=?, IsActive=? WHERE UserID=?";
+        int result = 0;
         try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareStatement(sql)) {
             ps.setInt(1, user.getRoleID());
             ps.setString(2, user.getEmail());
@@ -131,26 +134,29 @@ public class UserManagerDAO {
             ps.setBoolean(6, user.getActive());
             ps.setInt(7, user.getUserId());
 
-            ps.executeUpdate();
+            result = ps.executeUpdate();
 
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return result > 0;
     }
 
     /**
      * This method deletes a user from the database by setting their active status to false (IsActive=0) based on their unique ID.
      * @param id
      */
-    public void deleteUser(int id){
+    public boolean deleteUser(int id) {
         String sql = "UPDATE Users SET IsActive=0 WHERE UserID=?";
-        try(Connection cn = DBUtils.getConnection(); PreparedStatement ps = cn.prepareStatement(sql)) {
+        int result = 0;
+        try (Connection cn = DBUtils.getConnection(); PreparedStatement ps = cn.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ps.executeUpdate();
-            
+            result = ps.executeUpdate();
+
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return result > 0;
     }
     
 

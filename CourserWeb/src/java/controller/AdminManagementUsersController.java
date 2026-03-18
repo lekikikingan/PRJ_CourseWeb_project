@@ -1,27 +1,18 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
- */
 package controller;
 
-import dao.CourseListDAO;
-import dto.CourseListDTO;
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.util.List;
+import dao.UserManagerDAO;
+import dto.User;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.List;
 
-/**
- *
- * @author Windows
- */
-@WebServlet(name = "AdminCourseListController", urlPatterns = {"/AdminCourseListController"})
-public class AdminCourseListController extends HttpServlet {
-
+@WebServlet(name = "AdminManagementUsersController", urlPatterns = {"/AdminManagementUsersController"})
+public class AdminManagementUsersController extends HttpServlet {
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
      * methods.
@@ -33,17 +24,27 @@ public class AdminCourseListController extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
+
         try {
 
-            CourseListDAO dao = new CourseListDAO();
+           UserManagerDAO dao = new UserManagerDAO();
 
-            List<CourseListDTO> list = dao.getAllCoursesAdmin();
+            List<User> list = dao.getAllUser();
 
-            request.setAttribute("COURSE_LIST", list);
-
-            request.getRequestDispatcher("admincourselist.jsp").forward(request, response);
-
+            if(list==null){
+                request.setAttribute("MESSAGE", "Failed to retrieve user list. Please try again.");
+                request.getRequestDispatcher("error.jsp").forward(request, response);
+            }else{
+                if(list.isEmpty()){
+                    request.setAttribute("MESSAGE", "No users available.");
+                    request.getRequestDispatcher("users-management.jsp").forward(request, response);
+                }else{
+                    request.setAttribute("USER_LIST", list);
+                    request.getRequestDispatcher("users-management.jsp").forward(request, response);
+                }
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -87,5 +88,4 @@ public class AdminCourseListController extends HttpServlet {
     public String getServletInfo() {
         return "Short description";
     }// </editor-fold>
-
 }

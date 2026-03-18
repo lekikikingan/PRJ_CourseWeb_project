@@ -21,9 +21,9 @@ public class Course {
       ,[CreatedAt]
       ,[UpdatedAt]
 */
-    private String courseID;
-    private String instructorID;
-    private String categoryID;
+    private Integer courseID;
+    private Integer instructorID;
+    private Integer categoryID;
     private String title;
     private String description;
     private Double price;
@@ -32,7 +32,7 @@ public class Course {
     private String status;
     private String thumbnailUrl;
 
-    public Course(String courseID, String instructorID, String categoryID, String title, String description, Double price, Date createdAt, Date updateAt, String status, String thumbnailUrl) {
+    public Course(Integer courseID,Integer instructorID, Integer categoryID, String title, String description, Double price, Date createdAt, Date updateAt, String status, String thumbnailUrl) {
         this.courseID = courseID;
         this.instructorID = instructorID;
         this.categoryID = categoryID;
@@ -56,28 +56,28 @@ public class Course {
         this.thumbnailUrl = thumbnailUrl;
     }
 
-    public String getCourseID() {
+    public Integer getCourseID() {
         return courseID;
     }
 
-    public void setCourseID(String courseID) {
+    public void setCourseID(Integer courseID) {
         this.courseID = courseID;
     }
        
 
-    public String getInstructorID() {
+    public Integer getInstructorID() {
         return instructorID;
     }
 
-    public void setInstructorID(String instructorID) {
+    public void setInstructorID(Integer instructorID) {
         this.instructorID = instructorID;
     }
 
-    public String getCategoryID() {
+    public Integer getCategoryID() {
         return categoryID;
     }
 
-    public void setCategoryID(String categoryID) {
+    public void setCategoryID(Integer categoryID) {
         this.categoryID = categoryID;
     }
 

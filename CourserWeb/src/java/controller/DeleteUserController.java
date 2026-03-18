@@ -33,11 +33,17 @@ public class DeleteUserController extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         try {
-            int id = Integer.parseInt(request.getParameter("id"));
+            String idUser = request.getParameter("id");
+            int id = Integer.parseInt(idUser);
             
             UserManagerDAO dao = new UserManagerDAO();
-            dao.deleteUser(id);
-            response.sendRedirect("UserListController");
+
+            if(dao.deleteUser(id)){
+                response.sendRedirect("MainController?action=AdminManageUsers");
+            }else{
+                request.setAttribute("Error", "Failed to delete user!");
+                request.getRequestDispatcher("error.jsp").forward(request, response);
+            }
         }catch (Exception e){
             e.printStackTrace();
         }

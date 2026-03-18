@@ -30,9 +30,11 @@ import java.util.List;
 public class EnrolledCouresListController extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
 
-    try{
+
+        try{
         User user = (User) request.getSession().getAttribute("User");
         if (user != null) {
             EnrollmentDAO enrollmentDAO = new EnrollmentDAO();

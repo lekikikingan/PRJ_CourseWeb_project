@@ -6,7 +6,7 @@ package controller;
 
 import dao.CourseListDAO;
 import dto.Course;
-import dto.CourseListDTO;
+import dto.Course;
 import java.io.IOException;
 import java.io.PrintWriter;
 import javax.servlet.ServletException;
@@ -33,14 +33,16 @@ public class EditCourseController extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
+
         try {
 
             int id = Integer.parseInt(request.getParameter("id"));
 
             CourseListDAO dao = new CourseListDAO();
 
-            Course course = dao.getCourseByIDAdmin(id);
+            Course course = dao.getCourseByID(id);
 
             request.setAttribute("COURSE", course);
 

@@ -32,7 +32,9 @@ public class EditUserController extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
+
         try  {
             
             int id = Integer.parseInt(request.getParameter("id"));
@@ -42,7 +44,7 @@ public class EditUserController extends HttpServlet {
 
             request.setAttribute("USER", user);
 
-            request.getRequestDispatcher("editUser.jsp").forward(request, response);
+            request.getRequestDispatcher("edituser.jsp").forward(request, response);
         }catch (Exception e){
             e.printStackTrace();
         }

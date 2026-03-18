@@ -33,7 +33,9 @@ public class UpdateCourseController extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
+
         try {
 
             String courseID = request.getParameter("courseID");
@@ -45,22 +47,26 @@ public class UpdateCourseController extends HttpServlet {
             String thumbnailURL = request.getParameter("thumbnailURL");
             String status = request.getParameter("status");
 
-            Course course = new Course();
+            Course newCourse = new Course();
 
-            course.setCourseID(courseID);
-            course.setInstructorID(instructorID);
-            course.setCategoryID(categoryID);
-            course.setTitle(title);
-            course.setDescription(description);
-            course.setPrice(Double.parseDouble(priceStr));
-            course.setThumbnailUrl(thumbnailURL);
-            course.setStatus(status);
+            newCourse.setCourseID(Integer.valueOf(courseID));
+            newCourse.setInstructorID(Integer.valueOf(instructorID));
+            newCourse.setCategoryID(Integer.valueOf(categoryID));
+            newCourse.setTitle(title);
+            newCourse.setDescription(description);
+            newCourse.setPrice(Double.parseDouble(priceStr));
+            newCourse.setThumbnailUrl(thumbnailURL);
+            newCourse.setStatus(status);
 
             CourseListDAO dao = new CourseListDAO();
 
-            dao.updateCourse(course);
+            if(dao.updateCourse(newCourse)){
+                response.sendRedirect("MainController?action=AdminManageCourses");
+            }else{
+                request.setAttribute("MESSAGE", "Failed to update course. Please try again.");
+                request.getRequestDispatcher("error.jsp").forward(request, response);
+            }
 
-            response.sendRedirect("AdminCourseListController");
 
         } catch (Exception e) {
             e.printStackTrace();

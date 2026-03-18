@@ -37,11 +37,14 @@ public class ViewCourseDetail extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
+
         try {
             String courseID = request.getParameter("courseID");
             CourseListDAO courseDAO = new CourseListDAO();
-            Course course = courseDAO.getCourseByID(courseID);
+            Course course = courseDAO.getCourseByID(Integer.parseInt(courseID));
+
             if (course == null) {
                 String errorMessage = "Course not found.";
                 request.setAttribute("ERROR_MESSAGE", errorMessage);

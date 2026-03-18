@@ -45,9 +45,9 @@ public class CourseListDAO {
 
             while (rs.next()) {
                 Course course = new Course(
-                        rs.getString("CourseID"),
-                        rs.getString("InstructorID"),
-                        rs.getString("CategoryID"),
+                        rs.getInt("CourseID"),
+                        rs.getInt("InstructorID"),
+                        rs.getInt("CategoryID"),
                         rs.getString("Title"),
                         rs.getString("Description"),
                         rs.getDouble("Price"),
@@ -64,6 +64,50 @@ public class CourseListDAO {
         return list;
     }
 
+
+    /**
+     * This method retrieves all courses from the database that include all statuses
+     *
+     * @return a list of Course objects representing all courses in the database.
+     */
+
+    public List<Course> getAllCoursesByAdmin()  {
+        List<Course> list = new ArrayList<>();
+        String sql = "SELECT [CourseID]\n" +
+                "      ,[InstructorID]\n" +
+                "      ,[CategoryID]\n" +
+                "      ,[Title]\n" +
+                "      ,[Description]\n" +
+                "      ,[Price]\n" +
+                "      ,[ThumbnailURL]\n" +
+                "      ,[Status]\n" +
+                "      ,[CreatedAt]\n" +
+                "      ,[UpdatedAt]\n" +
+                "  FROM [CourseWebDB].[dbo].[Courses]";
+
+        try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareStatement(sql)) {
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Course course = new Course(
+                        rs.getInt("CourseID"),
+                        rs.getInt("InstructorID"),
+                        rs.getInt("CategoryID"),
+                        rs.getString("Title"),
+                        rs.getString("Description"),
+                        rs.getDouble("Price"),
+                        rs.getDate("CreatedAt"),
+                        rs.getDate("UpdatedAt"),
+                        rs.getString("Status"),
+                        rs.getString("ThumbnailURL")
+                );
+                list.add(course);
+            }
+        } catch (SQLException | ClassNotFoundException e) {
+            System.out.println("Error in getAllCourses: " + e.getMessage());
+        }
+        return list;
+    }
     /**
      * this course retrieves a specific course from the database based on the provided course ID.
      * It executes a SQL query to find the course with the matching ID and returns a Course object if found.
@@ -72,7 +116,7 @@ public class CourseListDAO {
      * @param courseID
      * @return Course object
      */
-    public Course getCourseByID(String courseID) {
+    public Course getCourseByID(int courseID) {
         Course course = null;
         String sql = "SELECT [CourseID]\n" +
                 "      ,[InstructorID]\n" +
@@ -88,14 +132,14 @@ public class CourseListDAO {
                 " WHERE CourseID = ?";
 
         try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareStatement(sql)) {
-            ps.setString(1, courseID);
+            ps.setInt(1, courseID);
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
                 course = new Course(
-                        rs.getString("CourseID"),
-                        rs.getString("InstructorID"),
-                        rs.getString("CategoryID"),
+                        rs.getInt("CourseID"),
+                        rs.getInt("InstructorID"),
+                        rs.getInt("CategoryID"),
                         rs.getString("Title"),
                         rs.getString("Description"),
                         rs.getDouble("Price"),
@@ -111,36 +155,6 @@ public class CourseListDAO {
         return course;
     }
 
-    public Course getCourseByIDAdmin(int id) {
-        Course courseDTO = null;
-        String sql = "SELECT * FROM Courses WHERE CourseID = ?";
-        try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareStatement(sql)) {
-
-            ps.setInt(1, id);
-
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                courseDTO = new Course(
-                        rs.getString("CourseID"),
-                        rs.getString("InstructorID"),
-                        rs.getString("CategoryID"),
-                        rs.getString("Title"),
-                        rs.getString("Description"),
-                        rs.getDouble("Price"),
-                        rs.getDate("CreatedAt"),
-                        rs.getDate("UpdatedAt"),
-                        rs.getString("Status"),
-                        rs.getString("ThumbnailURL")
-                );
-
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return courseDTO;
-    }
-
     public boolean addCourse(Course course) throws Exception {
 
         String sql = "INSERT INTO Courses (InstructorID, CategoryID, Title, Description, Price, ThumbnailURL, Status, CreatedAt) "
@@ -148,8 +162,8 @@ public class CourseListDAO {
 
         try ( Connection con = DBUtils.getConnection();  PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setInt(1, Integer.parseInt(course.getInstructorID()));
-            ps.setInt(2, Integer.parseInt(course.getCategoryID()));
+            ps.setInt(1, course.getInstructorID());
+            ps.setInt(2, course.getCategoryID());
             ps.setString(3, course.getTitle());
             ps.setString(4, course.getDescription());
             ps.setDouble(5, course.getPrice());
@@ -168,14 +182,14 @@ public class CourseListDAO {
 
         try ( Connection con = DBUtils.getConnection();  PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setInt(1, Integer.parseInt(course.getInstructorID()));
-            ps.setInt(2, Integer.parseInt(course.getCategoryID()));
+            ps.setInt(1, course.getInstructorID());
+            ps.setInt(2, course.getCategoryID());
             ps.setString(3, course.getTitle());
             ps.setString(4, course.getDescription());
             ps.setDouble(5, course.getPrice());
             ps.setString(6, course.getThumbnailUrl());
             ps.setString(7, course.getStatus());
-            ps.setInt(8, Integer.parseInt(course.getCourseID()));
+            ps.setInt(8, course.getCourseID());
 
             return ps.executeUpdate() > 0;
         }

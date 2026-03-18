@@ -16,7 +16,7 @@ import javax.servlet.http.HttpServletResponse;
 /**
  * Show all courses on home page, only show courses with status = OPEN
  * Status Open means the course is available for enrollment, while Closed means the course is not available for enrollment.
- * 
+ *
  */
 public class CourseListController extends HttpServlet {
 
@@ -31,7 +31,9 @@ public class CourseListController extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
+
         try {
             CourseListDAO courseDAO = new CourseListDAO();
             List<Course> list = courseDAO.getAllCourses();

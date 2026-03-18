@@ -44,9 +44,40 @@ public class MainController extends HttpServlet {
                 case "my-learning":
                     url="EnrolledCouresListController"; //forward den EnrolledCoursesController de xu ly
                     break;
-                case "admin":
-                    url="AdminDashboardController"; //forward den AdminDashboardController de xu ly
+                case "adminDashboard":
+                    url="admindashboard.jsp"; //forward den AdminDashboardController de xu ly
                     break;
+                case "AdminManageUsers":
+                    url="AdminManagementUsersController"; //forward den AdminManageUsersController de xu ly
+                    break;
+                case "AdminManageCourses":
+                    url="AdminManagementCoursesController"; //forward den AdminManageCoursesController de xu ly
+                    break;
+                case "Add Course":
+                    url="AddCourseController"; //forward den AddCourseController de xu ly
+                    break;
+                case "Add User":
+                    url="AddUserController"; //forward den AddUserController de xu ly
+                    break;
+                case "edit-course":
+                    url="EditCourseController"; //forward den EditCourseController de xu ly
+                    break;
+                case  "edit-user":
+                    url="EditUserController";
+                    break;
+                case "delete-course":
+                    url="DeleteCourseController";
+                    break;
+                case "delete-user":
+                    url="DeleteUserController";
+                    break;
+                case "Update Course":
+                    url="UpdateCourseController";
+                    break;
+                case "update-user":
+                    url="UpdateUserController";
+                    break;
+
             }
         }catch(Exception e){
             e.printStackTrace();

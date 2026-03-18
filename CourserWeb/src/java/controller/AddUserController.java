@@ -32,7 +32,9 @@ public class AddUserController extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
+
         try {
             int roleID = Integer.parseInt(request.getParameter("roleID"));
             String email = request.getParameter("email");
@@ -50,10 +52,15 @@ public class AddUserController extends HttpServlet {
             user.setLastName(lastName);
 
             UserManagerDAO dao = new UserManagerDAO();
-            dao.addUser(user);
-
-            response.sendRedirect("UserListController");
+            if(!dao.addUser(user)){
+                request.setAttribute("Error", "Failed to add user!");
+                request.getRequestDispatcher("adduser.jsp").forward(request, response);
+             }else{
+                response.sendRedirect("MainController?action=AdminManageUsers");
+            }
         }catch (Exception e){
+            request.setAttribute("Error", "Failed to add user!");
+            request.getRequestDispatcher("adduser.jsp").forward(request, response);
             e.printStackTrace();
         }
     }

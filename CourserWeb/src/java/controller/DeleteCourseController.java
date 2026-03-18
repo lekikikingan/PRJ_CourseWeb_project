@@ -38,9 +38,13 @@ public class DeleteCourseController extends HttpServlet {
 
             CourseListDAO dao = new CourseListDAO();
 
-            dao.deleteCourse(courseID);
+            if(dao.deleteCourse(courseID)){
+                response.sendRedirect("MainController?action=AdminManageCourses");
+            }else{
+                request.setAttribute("MESSAGE", "Failed to delete course. Please try again.");
+                request.getRequestDispatcher("error.jsp").forward(request, response);
+            }
 
-            response.sendRedirect("AdminCourseListController");
 
         } catch (Exception e) {
             e.printStackTrace();

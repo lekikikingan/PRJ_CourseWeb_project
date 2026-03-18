@@ -6,7 +6,7 @@ package controller;
 
 import dao.CourseListDAO;
 import dto.Course;
-import dto.CourseListDTO;
+import dto.Course;
 import java.io.IOException;
 import java.io.PrintWriter;
 import javax.servlet.ServletException;
@@ -33,7 +33,9 @@ public class AddCourseController extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");
+        request.setCharacterEncoding("UTF-8"); // Đảm bảo rằng dữ liệu được mã hóa đúng cách, tránh lỗi khi chữ có dấu
+        response.setContentType("text/html;charset=UTF-8"); // Đảm bảo rằng dữ liệu được mã hóa đúng cách, tránh lỗi khi chữ có dấu
+
         try {
 
             String instructorID = request.getParameter("instructorID");
@@ -42,24 +44,28 @@ public class AddCourseController extends HttpServlet {
             String description = request.getParameter("description");
             String priceStr = request.getParameter("price");
             String thumbnailURL = request.getParameter("thumbnailURL");
-            String status = request.getParameter("status");
+
 
             Course course = new Course();
-            course.setInstructorID(instructorID);
-            course.setCategoryID(categoryID);
+            course.setInstructorID(Integer.valueOf(instructorID));
+            course.setCategoryID(Integer.valueOf(categoryID));
             course.setTitle(title);
             course.setDescription(description);
             course.setPrice(Double.parseDouble(priceStr));
             course.setThumbnailUrl(thumbnailURL);
-            course.setStatus(status);
+            course.setStatus("OPEN");
 
             CourseListDAO dao = new CourseListDAO();
-
-            dao.addCourse(course);
-
-            response.sendRedirect("AdminCourseListController");
+            if(!dao.addCourse(course)){
+                request.setAttribute("MESSAGE", "Failed to add course. Please try again.");
+                request.getRequestDispatcher("addcourse.jsp").forward(request, response);
+            }else{
+                response.sendRedirect("MainController?action=AdminManageCourses");
+            }
 
         } catch (Exception e) {
+            request.setAttribute("MESSAGE", "Failed to add course. Please try again.");
+            request.getRequestDispatcher("addcourse.jsp").forward(request, response);
             e.printStackTrace();
         }
     }

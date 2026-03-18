@@ -11,6 +11,7 @@
     <title>Title</title>
 </head>
 <body>
-
+<li><a href="<%= request.getContextPath() %>/MainController?action=AdminManageCourses">Courses Managemrnt</a></li>
+<li><a href="<%= request.getContextPath() %>/MainController?action=AdminManageUsers">Users Managemrnt</a></li>
 </body>
 </html>

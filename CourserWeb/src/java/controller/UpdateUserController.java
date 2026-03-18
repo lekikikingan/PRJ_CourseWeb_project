@@ -32,7 +32,9 @@ public class UpdateUserController extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
+
         try {
             int id = Integer.parseInt(request.getParameter("id"));
             String email = request.getParameter("email");
@@ -54,9 +56,13 @@ public class UpdateUserController extends HttpServlet {
             user.setActive(isActive);
 
             UserManagerDAO dao = new UserManagerDAO();
-            dao.updateUser(user);
+            if(dao.updateUser(user)){
+                response.sendRedirect("MainController?action=AdminManageUsers");
+            }else{
+                request.setAttribute("Error", "Failed to update user!");
+                request.getRequestDispatcher("error.jsp").forward(request, response);
+            }
 
-            response.sendRedirect("UserListController");
         } catch (Exception e) {
             e.printStackTrace();
         }
