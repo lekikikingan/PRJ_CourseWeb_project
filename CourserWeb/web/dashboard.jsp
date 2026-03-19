@@ -31,15 +31,16 @@
         </p>
     </div>
 </c:if>
+
+    <a href="MainController?action=viewprofile">update-profile</a><br>
+    <a href="MainController?action=my-registration">My Registration</a>
     <c:if test="${not empty requestScope.SUCCESS_MESSAGE}">
         <div class="success-message">
             <p style="color: #28a745; font-weight: bold;">
                 <c:out value="${requestScope.SUCCESS_MESSAGE}"/>
             </p>
         </div>
-</div>
-</c:if>
-    <a href="change-profile.jsp">update-profile</a>
+    </c:if>
     <div class="enrolled-section">
         <h2>My Courses</h2>
 

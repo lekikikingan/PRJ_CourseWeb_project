@@ -34,12 +34,14 @@ public class EnrollController extends HttpServlet {
                 ps.setInt(2, courseID);
                 int result = ps.executeUpdate();
                 if (result > 0) {
-                    request.getRequestDispatcher("dashboard.jsp").forward(request, response);
+                    request.getRequestDispatcher("MainController?action=my-learning").forward(request, response);
                 } else {
-                    request.setAttribute("ERROR", "Enrollment failed. Please try again.");
+                    request.setAttribute("ERROR", "Enroll failed");
                     request.getRequestDispatcher("courseDetail.jsp").forward(request, response);
                 }
             }catch(SQLException | ClassNotFoundException e){
+                request.getSession().setAttribute("ERROR", "You've already enrolled in this course or an error occurred during enrollment.");
+                request.getRequestDispatcher("MainController?action=view").forward(request, response);
                 System.out.println("Error in EnrollController: " + e.getMessage());
             }
 

@@ -61,6 +61,7 @@ public class UpdateCourseController extends HttpServlet {
             CourseListDAO dao = new CourseListDAO();
 
             if(dao.updateCourse(newCourse)){
+                    request.getSession().setAttribute("SUCCESS_MESSAGE", "Updated successfully!");
                 response.sendRedirect("MainController?action=AdminManageCourses");
             }else{
                 request.setAttribute("ERROR_MESSAGE", "Failed to update course. Please try again.");

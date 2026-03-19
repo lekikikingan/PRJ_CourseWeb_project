@@ -33,9 +33,7 @@
                     <input type="text" name="lastName" value="${user.lastName}">
                     <br><br>
 
-                    Date of Birth:
-                    <input type="date" name="dateOfBirth" value="${user.dateOfBirth}">
-                    <br><br>
+
                     Phone:
                     <input type="text" name="phoneNumber" value="${user.phoneNumber}">
                     <br><br>

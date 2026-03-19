@@ -50,6 +50,11 @@ public class ViewCourseDetail extends HttpServlet {
                 request.setAttribute("ERROR_MESSAGE", errorMessage);
                 request.getRequestDispatcher("error.jsp").forward(request, response);
             } else {
+                String errorMessage = (String) request.getSession().getAttribute("ERROR");
+                if (errorMessage != null) {
+                    request.setAttribute("ERROR", errorMessage);
+                    request.getSession().removeAttribute("ERROR");
+                }
                 request.setAttribute("COURSE_DETAIL", course);
                 request.getRequestDispatcher("courseDetail.jsp").forward(request, response);
             }

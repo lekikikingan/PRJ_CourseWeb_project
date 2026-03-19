@@ -14,7 +14,7 @@
     <title>Change-Profile</title>
 </head>
 <body>
-    <c:set var="user" value="${sessionScope.User}" />
+    <c:set var="user" value="${requestScope.USER_INFO}" />
     <c:if test="${not empty user}">
         <h2>Change Profile</h2>
         <form action="MainController" method="post">
@@ -30,6 +30,8 @@
             <input type="text" id="phone" name="phone" value="${user.phoneNumber}" ><br><br>
             <label for="avatar">Avatar:</label><br>
             <input type="text" id="avatar" name="avatar" value="${user.avatarUrl}" ><br><br>
+            <label for="date">Date Of Birth:</label><br>
+            <input type="text" id="date" name="date" value="${user.dateOfBirth}" ><br><br>
 
             <input type="submit" value="Update Profile" name="action">
         </form>

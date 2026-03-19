@@ -14,6 +14,9 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/mystyle.css">
 </head>
 <body>
+<c:if test="${not empty requestScope.ERROR}">
+    <p style="color: red;">${requestScope.ERROR}</p>
+</c:if>
 
 <c:set var="course" value="${requestScope.COURSE_DETAIL}" />
 <c:if test="${not empty course}">

@@ -42,11 +42,18 @@ public class EnrolledCouresListController extends HttpServlet {
                 request.setAttribute("ERROR_MESSAGE", errorMessage);
                 request.getRequestDispatcher("error.jsp").forward(request, response);
             } else {
+                // 1. LẤY SUCCESS_MESSAGE TỪ SESSION (NẾU CÓ)
+                String successMessage = (String) request.getSession().getAttribute("SUCCESS_MESSAGE");
+                if (successMessage != null) {
+                    request.setAttribute("SUCCESS_MESSAGE", successMessage);
+                    request.getSession().removeAttribute("SUCCESS_MESSAGE");
+                }
                 if (enrolledCourses.isEmpty()) {
                     String errorMessage = "You have not enrolled in any courses.";
                     request.setAttribute("ERROR", errorMessage);
                     request.getRequestDispatcher("dashboard.jsp").forward(request, response);
                 } else {
+
                     request.setAttribute("ENROLLED_COURSES", enrolledCourses);
                     request.getRequestDispatcher("dashboard.jsp").forward(request, response);
                 }

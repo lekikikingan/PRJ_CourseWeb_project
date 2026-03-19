@@ -43,26 +43,11 @@ public class UpdateUserController extends HttpServlet {
             String lastName = request.getParameter("lastName");
             String phoneNumber = request.getParameter("phoneNumber");
             int roleID = Integer.parseInt(request.getParameter("roleID"));
-            String dateOfBirthStr = request.getParameter("dateOfBirth");
-            System.out.println("dateOfBirthStr: " + dateOfBirthStr);
+
             boolean isActive = request.getParameter("isActive") != null;
 
 
-            LocalDate dateOfBirth;
-            if (dateOfBirthStr != null && !dateOfBirthStr.trim().isEmpty()) {
-                try {
-                    dateOfBirth = LocalDate.parse(dateOfBirthStr);
-                } catch (Exception e) {
-                    request.setAttribute("ERROR_MESSAGE", "Invalid date format.");
-                    request.getRequestDispatcher("error.jsp").forward(request, response);
-                    return;
-                }
-            } else {
 
-                request.setAttribute("ERROR_MESSAGE", "Invalid date format.");
-                request.getRequestDispatcher("error.jsp").forward(request, response);
-                return;
-            }
             User user = new User();
             user.setUserId(id);
             user.setEmail(email);
@@ -71,11 +56,11 @@ public class UpdateUserController extends HttpServlet {
             user.setPhoneNumber(phoneNumber);
             user.setRoleID(roleID);
             user.setActive(isActive);
-            user.setDateOfBirth(dateOfBirth);
+
 
             UserManagerDAO dao = new UserManagerDAO();
             if(dao.updateUser(user)){
-                request.getSession().setAttribute("SUCCESS_MESSAGE", "User updated successfully!");
+                request.getSession().setAttribute("SUCCESS_MESSAGE", "Updated successfully!");
                 response.sendRedirect("MainController?action=AdminManageUsers");
             }else{
                 request.setAttribute("ERROR_MESSAGE", "Failed to update user!");

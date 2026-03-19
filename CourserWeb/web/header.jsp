@@ -12,8 +12,8 @@
                     <li><a href="<%= request.getContextPath() %>/MainController?action=logout">Logout</a></li>
                 </c:if>
                 <c:if test="${empty sessionScope.User}">
-                    <li><a href="<%= request.getContextPath() %>/register.jsp">Register</a></li>
-                    <li><a href="<%= request.getContextPath() %>/login.jsp">Login</a></li>
+                    <li><a href="<%= request.getContextPath() %>/MainController?action=viewregister">Register</a></li>
+                    <li><a href="<%= request.getContextPath() %>/MainController?action=viewlogin">Login</a></li>
                 </c:if>
             </ul>
         </nav>

@@ -32,6 +32,8 @@ public class UpdateProfileController extends HttpServlet {
                 String password = request.getParameter("password");
                 String phone = request.getParameter("phone");
                 String avatarUrl = request.getParameter("avatarUrl");
+                LocalDate dateOfBirth = LocalDate.parse(request.getParameter("date"));
+
                 UserManagerDAO dao = new UserManagerDAO();
                 User updatedUser = new User();
                 updatedUser.setUserId(userId);
@@ -41,11 +43,12 @@ public class UpdateProfileController extends HttpServlet {
                 updatedUser.setPasswordHash(password);
                 updatedUser.setPhoneNumber(phone);
                 updatedUser.setAvatarUrl(avatarUrl);
+                updatedUser.setDateOfBirth(dateOfBirth);
 
                 if(dao.updateProfile(updatedUser)){
                     request.getSession().setAttribute("User", updatedUser);
-                    request.setAttribute("SUCCESS_MESSAGE", "Profile updated successfully.");
-                    request.getRequestDispatcher("MainController?action=my-learning").forward(request, response);
+                    request.getSession().setAttribute("SUCCESS_MESSAGE", "Profile updated successfully!");
+                    response.sendRedirect("MainController?action=my-learning");
                 }else {
                     request.setAttribute("ERROR_MESSAGE", "Failed to update profile.");
                     request.getRequestDispatcher("change-profile.jsp").forward(request, response);

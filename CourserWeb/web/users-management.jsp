@@ -13,9 +13,14 @@
             <p style="color: red;">${requestScope.ERROR}</p>
         </c:if>
 
-        <c:if test="${not empty sessionScope .SUCCESS_MESSAGE}">
-            <p style="color: green;">${requestScope.SUCCESS}</p>
+        <c:if test="${not empty requestScope.SUCCESS_MESSAGE}">
+            <div class="success-message">
+                <p style="color: #28a745; font-weight: bold;">
+                    <c:out value="${requestScope.SUCCESS_MESSAGE}"/>
+                </p>
+            </div>
         </c:if>
+
         <a href="adduser.jsp">Add User</a>
 
         <br><br>
@@ -26,7 +31,6 @@
                 <th>ID</th>
                 <th>First Name</th>
                 <th>Last Name</th>
-                <th>Date Of Birth</th>
                 <th>Email</th>
                 <th>Phone</th>
                 <th>Role</th>
@@ -44,7 +48,6 @@
 
                     <td>${user.lastName}</td>
 
-                    <td>${user.dateOfBirth}</td>
 
                     <td>${user.email}</td>
 

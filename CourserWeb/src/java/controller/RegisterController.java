@@ -37,6 +37,7 @@ public class RegisterController extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8"); // Đặt mã hóa cho response, nếu có dữ liệu đầu ra là Unicode thì sẽ không bị lỗi
         response.setCharacterEncoding("UTF-8"); // khác với cái trên ở chỗ này đặt mã hóa cho chính response, vdi như bạn in ra bằng PrintWriter thì sẽ không bị lỗi
           try{
+
             String email = request.getParameter("email");
             String password = request.getParameter("password");
             String firstName = request.getParameter("firstName");

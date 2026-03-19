@@ -41,7 +41,11 @@ public class AdminManagementUsersController extends HttpServlet {
                     request.setAttribute("ERROR", "No users available.");
                     request.getRequestDispatcher("users-management.jsp").forward(request, response);
                 }else{
-
+                    String successMessage = (String) request.getSession().getAttribute("SUCCESS_MESSAGE");
+                    if (successMessage != null) {
+                        request.setAttribute("SUCCESS_MESSAGE", successMessage);
+                        request.getSession().removeAttribute("SUCCESS_MESSAGE");
+                    }
                     request.setAttribute("USER_LIST", list);
                     request.getRequestDispatcher("users-management.jsp").forward(request, response);
                 }

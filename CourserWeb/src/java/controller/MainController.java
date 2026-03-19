@@ -83,6 +83,18 @@ public class MainController extends HttpServlet {
                 case "Update Profile":
                     url="UpdateProfileController";
                     break;
+                case "viewprofile":
+                    url="ViewProfileController";
+                    break;
+                case "viewlogin":
+                    url="ViewLoginController";
+                    break;
+                case "viewregister":
+                    url="register.jsp";
+                    break;
+                case "my-registration":
+                    url="CourseRegistrationController";
+                    break;
 
             }
         }catch(Exception e){

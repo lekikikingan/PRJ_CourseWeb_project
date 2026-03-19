@@ -50,6 +50,11 @@ public class AdminManagementCoursesController extends HttpServlet {
                     request.setAttribute("ERROR", "No courses available.");
                     request.getRequestDispatcher("courses-management.jsp").forward(request, response);
                 }else{
+                        String successMessage = (String) request.getSession().getAttribute("SUCCESS_MESSAGE");
+                        if (successMessage != null) {
+                            request.setAttribute("SUCCESS_MESSAGE", successMessage);
+                            request.getSession().removeAttribute("SUCCESS_MESSAGE");
+                        }
                     request.setAttribute("COURSE_LIST", list);
                     request.getRequestDispatcher("courses-management.jsp").forward(request, response);
                 }
