@@ -1,5 +1,11 @@
 package controller;
 
+import dao.EnrollmentDAO;
+import dao.OrderDAO;
+import dao.OrderDetailDAO;
+import dto.Enrollment;
+import dto.Order;
+import dto.OrderDetail;
 import dto.User;
 import utils.DBUtils;
 
@@ -8,6 +14,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -23,30 +30,51 @@ import java.sql.SQLException;
 @WebServlet(name="EnrollController", urlPatterns={"/EnrollController"})
 public class EnrollController extends HttpServlet {
     public void processRequest(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        User u = (User) request.getSession().getAttribute("User");
-        String sql = "INSERT INTO Enrollments (userID, courseID) VALUES (?, ?)";
-        if (u!=null){
-            try(Connection cn = DBUtils.getConnection();
-                PreparedStatement ps = cn.prepareStatement(sql)){
-                int courseID = Integer.parseInt(request.getParameter("courseID"));
-                int userID = u.getUserId();
-                ps.setInt(1, userID);
-                ps.setInt(2, courseID);
-                int result = ps.executeUpdate();
-                if (result > 0) {
-                    request.getRequestDispatcher("MainController?action=my-learning").forward(request, response);
-                } else {
-                    request.setAttribute("ERROR", "Enroll failed");
-                    request.getRequestDispatcher("courseDetail.jsp").forward(request, response);
-                }
-            }catch(SQLException | ClassNotFoundException e){
-                request.getSession().setAttribute("ERROR", "You've already enrolled in this course or an error occurred during enrollment.");
-                request.getRequestDispatcher("MainController?action=view").forward(request, response);
-                System.out.println("Error in EnrollController: " + e.getMessage());
+        HttpSession session = request.getSession(false);
+        User currentUser = (session != null) ? (User) session.getAttribute("User") : null;
+        if (currentUser==null){
+            request.getRequestDispatcher("login.jsp").forward(request, response);
+            return;
+        }
+        try{
+            int courseID = Integer.parseInt(request.getParameter("courseID"));
+            double price = Double.parseDouble(request.getParameter("price"));
+            OrderDAO orderDAO = new OrderDAO();
+            OrderDetailDAO orderDetailDAO = new OrderDetailDAO();
+            EnrollmentDAO enrollmentDAO = new EnrollmentDAO();
+
+            Order order = new Order();
+            order.setUserID(currentUser.getUserId());
+            order.setTotalAmount(price);
+            order.setCurrency("VND");
+            order.setStatus("Approved");
+
+            int newOrderID = orderDAO.insertOrder(order);
+            if (newOrderID > 0) {
+                OrderDetail orderDetail = new OrderDetail();
+                orderDetail.setOrderID(newOrderID);
+                orderDetail.setCourseID(courseID);
+                orderDetail.setPriceAtPurchase(price);
+                boolean orderDetailResult = orderDetailDAO.addOrderDetail(orderDetail);
+
+                Enrollment enrollment = new Enrollment();
+                enrollment.setUserID(currentUser.getUserId());
+                enrollment.setCourseID(courseID);
+                boolean enrollmentResult = enrollmentDAO.enrollInCourse(enrollment);
+
+                request.getRequestDispatcher("MainController?action=my-learning").forward(request, response);
+            }else{
+                String errorMessage = "Failed to create order. Please try again.";
+                request.setAttribute("ERROR_MESSAGE", errorMessage);
+                request.getRequestDispatcher("error.jsp").forward(request, response);
             }
 
-        }else{
-            response.sendRedirect("login.jsp");
+        }catch(Exception e){
+            e.printStackTrace();
+             String errorMessage = "An error occurred during enrollment. Please try again.";
+             request.setAttribute("ERROR_MESSAGE", errorMessage);
+             request.getRequestDispatcher("error.jsp").forward(request, response);
+
         }
     }
 

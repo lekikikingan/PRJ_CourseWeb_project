@@ -15,6 +15,7 @@ public class CourseRegistrationDAO {
         String sql =
                 "  SELECT \n" +
                 "    c.CourseID, \n" +
+               "    o.OrderID, \n" +
                 "    c.Title, \n" +
                 "    c.ThumbnailURL, \n" +
                 "    o.CreatedAt, \n" +
@@ -33,6 +34,7 @@ public class CourseRegistrationDAO {
             while (rs.next()) {
                 CourseRegistration registration = new CourseRegistration(
                         rs.getInt("CourseID"),
+                        rs.getInt("OrderID"),
                         rs.getString("Title"),
                         rs.getString("ThumbnailURL"),
                         rs.getString("CreatedAt"),
@@ -48,3 +50,4 @@ public class CourseRegistrationDAO {
         return list;
     }
     }
+

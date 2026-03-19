@@ -14,6 +14,9 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/mystyle.css">
 </head>
 <body>
+<c:if test="${not empty requestScope.ERROR}">
+    <p style="color: red;">${requestScope.ERROR}</p>
+</c:if>
     <div class="subject-list">
         <h2 class="page-title">My Course Registrations</h2>
 
@@ -26,6 +29,9 @@
         <c:if test="${not empty registrations}">
             <c:forEach var="reg" items="${registrations}">
                 <div class="subject-card">
+                    <form action="MainController" method="post">
+                        <input type="hidden" name="courseID" value="${reg.courseID}">
+                        <input type="hidden" name="orderID" value="${reg.orderID}">
                     <div class="subject-card-body">
                         <h3 class="subject-title">
                             <c:out value="${reg.title}"/>
@@ -51,11 +57,13 @@
                         </p>
                     </div>
                     <div class="subject-card-actions">
-                        <a href="${pageContext.request.contextPath}/MainController?action=view&courseID=${reg.courseID}"
-                           class="btn">
-                            View course
-                        </a>
+                        <input type="submit" value="view" name="action" class="btn">
+                    </div> <br>
+                    <div class="subject-card-actions">
+                        <input type="submit" value="cancel" name="action" class="btn-danger"
+                               onclick="return confirm('Are you sure you want to cancel this registration?');">
                     </div>
+                    </form>
                 </div>
             </c:forEach>
         </c:if>

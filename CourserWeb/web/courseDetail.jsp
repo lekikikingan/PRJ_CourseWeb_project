@@ -20,9 +20,12 @@
 
 <c:set var="course" value="${requestScope.COURSE_DETAIL}" />
 <c:if test="${not empty course}">
+
     <div class="subject-list">
         <div class="subject-card">
+            <form action="MainController" method="post">
             <div class="subject-card-body">
+
                 <h2 class="subject-title"><c:out value="${course.title}"/></h2>
                 <p class="muted"><c:out value="${course.description}"/></p>
                 <p class="muted">Created: <c:out value="${course.createdAt}"/></p>
@@ -33,14 +36,18 @@
                     <img src="${course.thumbnailUrl}" alt="Course Thumbnail" style="width:100%;border-radius:8px;margin-top:16px;">
                 </c:if>
             </div>
+            <input type="hidden" name="price" value="${course.price}">
+            <input type="hidden" name="courseID" value="${course.courseID}">
             <div class="subject-card-actions">
-                <a href="${pageContext.request.contextPath}/MainController?action=enroll&courseID=${course.courseID}" class="btn">Enroll</a>
+                <input type="submit" value="enroll" name="action" class="btn-primary">
             </div>
+            </form>
             <c:if test="${not empty requestScope.ERROR_MESSAGE}">
                 <p style="color: red;">${requestScope.ERROR_MESSAGE}</p>
             </c:if>
         </div>
     </div>
+
 </c:if>
 
 </body>

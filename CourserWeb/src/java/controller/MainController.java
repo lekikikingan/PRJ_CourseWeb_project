@@ -95,6 +95,12 @@ public class MainController extends HttpServlet {
                 case "my-registration":
                     url="CourseRegistrationController";
                     break;
+                case "cancel":
+                    url="CancelRegistrationController";
+                    break;
+                case "statistic":
+                    url="StatisticController";
+                    break;
 
             }
         }catch(Exception e){

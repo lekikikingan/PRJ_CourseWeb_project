@@ -10,6 +10,7 @@ public class CourseRegistration {
     od.Price
      */
     private int courseID;
+    private int orderID;
     private String title;
     private String thumbnailUrl;
     private String orderDate;
@@ -19,8 +20,9 @@ public class CourseRegistration {
     public CourseRegistration() {
     }
 
-    public CourseRegistration(int courseID, String title, String thumbnailUrl, String orderDate, String status, double price) {
+    public CourseRegistration(int courseID, int orderID, String title, String thumbnailUrl, String orderDate, String status, double price) {
         this.courseID = courseID;
+        this.orderID = orderID;
         this.title = title;
         this.thumbnailUrl = thumbnailUrl;
         this.orderDate = orderDate;
@@ -34,6 +36,14 @@ public class CourseRegistration {
 
     public void setCourseID(int courseID) {
         this.courseID = courseID;
+    }
+
+    public int getOrderID() {
+        return orderID;
+    }
+
+    public void setOrderID(int orderID) {
+        this.orderID = orderID;
     }
 
     public String getTitle() {
