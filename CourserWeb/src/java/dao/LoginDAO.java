@@ -37,7 +37,8 @@ public class LoginDAO {
                         rs.getBoolean("IsActive"),
                         rs.getObject("CreatedAt", java.time.LocalDateTime.class),
                         rs.getObject("LastLogin", java.time.LocalDateTime.class),
-                        rs.getObject("DayOfBirth", java.time.LocalDate.class)
+                        rs.getObject("DayOfBirth", java.time.LocalDate.class),
+                        rs.getString("VerificationToken")
                 );
 
             }

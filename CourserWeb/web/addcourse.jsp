@@ -7,6 +7,7 @@
 <%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%> <%-- avoid errot font --%>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <%-- avoid errot font --%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@include file="header.jsp"%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -14,6 +15,7 @@
         <title>JSP Page</title>
     </head>
     <body>
+
 
         <form action="MainController" method="post">
 

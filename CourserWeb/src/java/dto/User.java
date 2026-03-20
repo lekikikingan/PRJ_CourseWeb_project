@@ -33,9 +33,11 @@ public class User {
     private LocalDateTime createdAt;
     private LocalDateTime lastLogin;
     private LocalDate dateOfBirth; // Nếu cần thêm trường này
+
+    private String verificationToken; // Dùng để lưu token xác thực email, nếu cần
 public User(){}
 
-    public User(Integer userId, String email, String passwordHash, int roleID, String firstName, String lastName, String phoneNumber, String avatarUrl, Boolean isEmailVerified, Boolean isActive, LocalDateTime createdAt, LocalDateTime lastLogin, LocalDate dateOfBirth) {
+    public User(Integer userId, String email, String passwordHash, int roleID, String firstName, String lastName, String phoneNumber, String avatarUrl, Boolean isEmailVerified, Boolean isActive, LocalDateTime createdAt, LocalDateTime lastLogin, LocalDate dateOfBirth, String verificationToken) {
         this.userId = userId;
         this.email = email;
         this.passwordHash = passwordHash;
@@ -49,8 +51,10 @@ public User(){}
         this.createdAt = createdAt;
         this.lastLogin = lastLogin;
         this.dateOfBirth = dateOfBirth;
+        this.verificationToken = verificationToken;
     }
-//Constructor full: có thêm dateOfBirth và address nếu cần
+
+    //Constructor full: có thêm dateOfBirth và address nếu cần
 
 
 
@@ -158,5 +162,11 @@ public User(){}
         this.dateOfBirth = dateOfBirth;
     }
 
+    public String getVerificationToken() {
+        return verificationToken;
+    }
 
+    public void setVerificationToken(String verificationToken) {
+        this.verificationToken = verificationToken;
+    }
 }

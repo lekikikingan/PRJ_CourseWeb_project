@@ -17,8 +17,9 @@ public class ViewProfileController extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // 1. Lấy userId từ Session (Chỉ lấy mỗi cái ID nhỏ xíu thôi nhé)
+
         HttpSession session = request.getSession(false);
+        // session = null when chưa login, session != null khi đã login rồi
         User u = (session != null) ? (User) session.getAttribute("User") : null;
 
         if (u!= null) {

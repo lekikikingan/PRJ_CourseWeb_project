@@ -6,7 +6,7 @@
 
 <%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%> <%-- avoid errot font --%>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <%-- avoid errot font --%>
-
+<%@include file="header.jsp"%>
 <!DOCTYPE html>
 <html>
     <head>

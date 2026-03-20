@@ -6,12 +6,13 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import utils.DBUtils;
+import utils.Email;
 
 public class RegisterDAO {
 
     public boolean insertRegister(User user) {
-        String sql = "INSERT INTO Users([RoleID],[Email],[PhoneNumber], [PasswordHash],[FirstName], [LastName]) "
-                + "VALUES (?,?,?,?,?,?)";
+        String sql = "INSERT INTO Users([RoleID],[Email],[PhoneNumber], [PasswordHash],[FirstName], [LastName],[isEmailVerified], [VerificationToken]) "
+                + "VALUES (?,?,?,?,?,?,?,?)";
         try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareStatement(sql);) {
 
             // 1. Sửa INSERT TO -> INSERT INTO
@@ -21,10 +22,14 @@ public class RegisterDAO {
             ps.setString(4, user.getPasswordHash());
             ps.setString(5, user.getFirstName());
             ps.setString(6, user.getLastName());
+            ps.setString(7, "0"); // Mặc định là 0, tức là chưa xác thực email
+            ps.setString(8, user.getVerificationToken());
 
             // 3. Check kết quả trả về
             int result = ps.executeUpdate();
+
             return result > 0;
+
 
         } catch (Exception e) {
             System.out.println("Error at insertRegister" + e.getMessage());

@@ -47,7 +47,8 @@ public class UserManagerDAO {
                         rs.getBoolean("IsActive"),
                         rs.getObject("CreatedAt", java.time.LocalDateTime.class),
                         rs.getObject("LastLogin", java.time.LocalDateTime.class),
-                        rs.getObject("DayOfBirth", java.time.LocalDate.class)
+                        rs.getObject("DayOfBirth", java.time.LocalDate.class),
+                        rs.getString("VerificationToken")
                 );
                 list.add(user);
 
@@ -88,7 +89,8 @@ public class UserManagerDAO {
                         rs.getBoolean("IsActive"),
                         rs.getObject("CreatedAt", java.time.LocalDateTime.class),
                         rs.getObject("LastLogin", java.time.LocalDateTime.class),
-                        rs.getObject("DayOfBirth", java.time.LocalDate.class)
+                        rs.getObject("DayOfBirth", java.time.LocalDate.class),
+                        rs.getString("VerificationToken")
                 );
 
             }

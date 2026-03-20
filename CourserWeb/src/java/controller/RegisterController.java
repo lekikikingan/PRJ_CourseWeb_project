@@ -6,9 +6,12 @@ package controller;
 
 import dao.RegisterDAO;
 import dto.User;
+import utils.Email;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.time.LocalDateTime;
+import java.util.UUID;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -46,7 +49,9 @@ public class RegisterController extends HttpServlet {
             RegisterDAO dao = new RegisterDAO();
             String role = request.getParameter("role");
             int roleID = Integer.parseInt(role);
-            
+              // 2. Tạo Token, in database toke cso kiểu là VARCHAR (255) thì có thể lưu được chuỗi dài 36 ký tự của UUID
+              String tokenOfRegister = UUID.randomUUID().toString(); // Tạo một chuỗi ngẫu nhiên duy nhất làm token
+
             
             if (dao.emailExist(email)) {
                   request.setAttribute("EmailExist", "Email already exist!");
@@ -62,13 +67,18 @@ public class RegisterController extends HttpServlet {
                 u.setLastName(lastName);
                 u.setPhoneNumber(phone);
                 u.setRoleID(roleID);
+                u.setVerificationToken(tokenOfRegister);
 
                 boolean success = dao.insertRegister(u);
                 if(success){
-                    //Mo trang home.jsp
-                    HttpSession session = request.getSession();
-                    session.setAttribute("User", u);
-                    request.getRequestDispatcher("dashboard.jsp").forward(request, response);
+                    Email emailSender = new Email();
+                    //Pass: trnk kjdb kfez upxk
+                    //Email: nganlkss170814@fpt.edu.vn
+                    //lekikingan@gmail.com
+                    emailSender.sendMail("nganlkss170814@fpt.edu.vn", email);
+
+                    request.setAttribute("EMAIL", "Please check your email to verify your account.");
+                    request.getRequestDispatcher("check-email.jsp").forward(request, response);
                 }else{
                     String error = "Registration failed. Please try again.";
                     request.setAttribute("ERROR", error);

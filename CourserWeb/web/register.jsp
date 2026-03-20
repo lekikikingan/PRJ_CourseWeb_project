@@ -151,7 +151,7 @@
                 </script>
 
                 <div class="register-footer">
-                    Đã có tài khoản? <a href="MainController?action=HOME" class="login-link">Đăng nhập ngay</a>
+                    Đã có tài khoản? <a href="MainController?action=viewlogin" class="login-link">Đăng nhập ngay</a>
                 </div>
             </div>
         </div>
