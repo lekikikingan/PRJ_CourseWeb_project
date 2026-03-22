@@ -43,10 +43,16 @@ public class EditCourseController extends HttpServlet {
             CourseListDAO dao = new CourseListDAO();
 
             Course course = dao.getCourseByID(id);
+            if(course!=null){
+                request.setAttribute("COURSE", course);
 
-            request.setAttribute("COURSE", course);
+                request.getRequestDispatcher("editcourse.jsp").forward(request, response);
+            }else{
+                    request.setAttribute("ERROR_MESSAGE", "Course not found!");
+                    request.getRequestDispatcher("error.jsp").forward(request, response);
+            }
 
-            request.getRequestDispatcher("editcourse.jsp").forward(request, response);
+
 
         } catch (Exception e) {
             e.printStackTrace();

@@ -13,7 +13,7 @@
         <title>JSP Page</title>
     </head>
     <body>
-    <li><a href="<%= request.getContextPath() %>/MainController?action=HOME">Home</a></li>
+    <li><a href="admindashboard.jsp">Home</a></li>
     <li><a href="<%= request.getContextPath() %>/MainController?action=logout">Logout</a></li>
     <c:if test="${not empty requestScope.ERROR}">
         <p style="color: red;">${requestScope.ERROR}</p>
@@ -23,6 +23,7 @@
             <tr>
                 <th>ID</th>
                 <th>Title</th>
+                <th>Description</th>
                 <th>Price</th>
                 <th>Status</th>
                 <th>Action</th>
@@ -34,6 +35,7 @@
 
                     <td>${c.courseID}</td>
                     <td>${c.title}</td>
+                    <td>${c.description}</td>
                     <td>${c.price}</td>
                     <td>${c.status}</td>
 

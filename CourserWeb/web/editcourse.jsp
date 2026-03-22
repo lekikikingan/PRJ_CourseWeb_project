@@ -14,7 +14,7 @@
         <title>JSP Page</title>
     </head>
     <body>
-    <li><a href="<%= request.getContextPath() %>/MainController?action=HOME">Home</a></li>
+    <li><a href="admindashboard.jsp">Home</a></li>
     <li><a href="<%= request.getContextPath() %>/MainController?action=logout">Logout</a></li>
     <c:set var="course" value="${requestScope.COURSE}" />
     <c:if test="${not empty course}">

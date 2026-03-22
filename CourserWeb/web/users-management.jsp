@@ -7,7 +7,7 @@
     </head>
 
     <body>
-
+    <li><a href="admindashboard.jsp">Home</a></li>
         <h2>User List</h2>
         <c:if test="${not empty requestScope.ERROR}">
             <p style="color: red;">${requestScope.ERROR}</p>

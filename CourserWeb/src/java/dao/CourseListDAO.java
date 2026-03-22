@@ -38,7 +38,7 @@ public class CourseListDAO {
                 "      ,[CreatedAt]\n" +
                 "      ,[UpdatedAt]\n" +
 
-                "  FROM [CourseWebDB].[dbo].[Courses]" +
+                "  FROM [Courses]" +
                 " WHERE Status = 'OPEN'";
 
         try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareStatement(sql)) {
@@ -84,7 +84,7 @@ public class CourseListDAO {
                 "      ,[Status]\n" +
                 "      ,[CreatedAt]\n" +
                 "      ,[UpdatedAt]\n" +
-                "  FROM [CourseWebDB].[dbo].[Courses]";
+                "  FROM [Courses]";
 
         try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareStatement(sql)) {
             ResultSet rs = ps.executeQuery();
@@ -129,7 +129,7 @@ public class CourseListDAO {
                 "      ,[Status]\n" +
                 "      ,[CreatedAt]\n" +
                 "      ,[UpdatedAt]\n" +
-                "  FROM [CourseWebDB].[dbo].[Courses]" +
+                "  FROM [Courses]" +
                 " WHERE CourseID = ?";
 
         try ( Connection cn = DBUtils.getConnection();  PreparedStatement ps = cn.prepareStatement(sql)) {

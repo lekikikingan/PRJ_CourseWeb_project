@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/mystyle.css">
 </head>
 <body>
-<li><a href="<%= request.getContextPath() %>/MainController?action=HOME">Home</a></li>
+<li><a href="admindashboard.jsp">Home</a></li>
 <li><a href="<%= request.getContextPath() %>/MainController?action=logout">Logout</a></li>
 <div class="stats-page-container">
     <div class="stats-page-header">
