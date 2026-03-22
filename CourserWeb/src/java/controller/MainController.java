@@ -101,6 +101,9 @@ public class MainController extends HttpServlet {
                 case "statistic":
                     url="StatisticController";
                     break;
+                case "verify":
+                    url="VerifyEmailController";
+                    break;
 
             }
         }catch(Exception e){

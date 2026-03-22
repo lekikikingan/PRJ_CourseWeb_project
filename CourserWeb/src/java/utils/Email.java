@@ -21,7 +21,7 @@ public class Email {
     //lekikingan@gmail.com
 
 
-    public void sendMail(String from, String to) {
+    public void sendMail(String from, String to, String token) {
 
         final String pass = "trnkkjdbkfezupxk";
 
@@ -51,12 +51,25 @@ public class Email {
             msg.setFrom(from);
             // người nhận
             msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to, false));
-            msg.setSubject("Test email from Java");
+            // 1. Tạo đường link chứa cái token của user
+// Lưu ý: Đổi "TenProject" thành đúng tên thư mục project của bạn
+            String verifyLink = "http://localhost:8082/CourserWeb_war_exploded/MainController?action=verify&token=" + token;
 
-            msg.setText("This is a test email sent from Java program using JavaMail API.", "UTF-8");
-            // thời gian gửi
-            msg.setSentDate(new java.util.Date());
-            // Gửi mail
+// 2. Viết HTML. Nhìn cái thẻ <a> bên dưới nhé, mình dùng inline-CSS để biến nó thành cái nút
+            String htmlContent = "<div style='font-family: Arial, sans-serif; padding: 20px;'>"
+                    + "<h2>Chào mừng bạn!</h2>"
+                    + "<p>Vui lòng nhấn vào nút bên dưới để xác nhận địa chỉ email của bạn:</p>"
+                    + "<br>"
+                    + "<a href='" + verifyLink + "' "
+                    + "style='background-color: #28a745; color: white; padding: 12px 20px; "
+                    + "text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;'>"
+                    + "Xác Nhận Email</a>"
+                    + "<br><br>"
+                    + "<p>Hoặc copy đường link này dán vào trình duyệt: <br>" + verifyLink + "</p>"
+                    + "</div>";
+
+// 3. Báo cho thư viện JavaMail biết đây là thư HTML, không phải thư Text bình thường
+            msg.setContent(htmlContent, "text/html; charset=UTF-8");
             Transport.send(msg);
         }catch(Exception e) {
             e.printStackTrace();

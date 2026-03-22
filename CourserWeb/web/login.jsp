@@ -16,6 +16,7 @@
 </head>
 <body>
 <div class="login-page-wrapper">
+
     <div class="login-card">
         <div class="login-header">
             <div class="brand-logo-placeholder">LOGO</div>
@@ -25,6 +26,7 @@
         <div class="error-message">
             <c:out value="${errorMessage}" />
         </div>
+
         </c:if>
         <form action="MainController" method="post" onsubmit="return validateForm()">
             <div class="form-group">

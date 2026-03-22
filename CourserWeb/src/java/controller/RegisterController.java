@@ -75,7 +75,7 @@ public class RegisterController extends HttpServlet {
                     //Pass: trnk kjdb kfez upxk
                     //Email: nganlkss170814@fpt.edu.vn
                     //lekikingan@gmail.com
-                    emailSender.sendMail("nganlkss170814@fpt.edu.vn", email);
+                    emailSender.sendMail("nganlkss170814@fpt.edu.vn", email, tokenOfRegister);
 
                     request.setAttribute("EMAIL", "Please check your email to verify your account.");
                     request.getRequestDispatcher("check-email.jsp").forward(request, response);
