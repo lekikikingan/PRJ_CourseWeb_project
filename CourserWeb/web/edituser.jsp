@@ -6,7 +6,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@include file="header.jsp"%>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -14,7 +14,8 @@
         <title>JSP Page</title>
     </head>
     <body>
-
+    <li><a href="<%= request.getContextPath() %>/MainController?action=HOME">Home</a></li>
+    <li><a href="<%= request.getContextPath() %>/MainController?action=logout">Logout</a></li>
         <h2>Edit User</h2>
         <c:set var="user" value="${requestScope.USER}"/>
             <c:if test="${not empty user}">

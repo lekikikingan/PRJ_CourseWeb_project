@@ -12,6 +12,8 @@
     <title>Title</title>
 </head>
 <body>
+<li><a href="<%= request.getContextPath() %>/MainController?action=HOME">Home</a></li>
+<li><a href="<%= request.getContextPath() %>/MainController?action=logout">Logout</a></li>
 <li><a href="<%= request.getContextPath() %>/MainController?action=AdminManageCourses">Courses Managemrnt</a></li>
 <li><a href="<%= request.getContextPath() %>/MainController?action=AdminManageUsers">Users Managemrnt</a></li>
 <li><a href="<%= request.getContextPath() %>/MainController?action=statistic">Dashboard Statistic</a></li>

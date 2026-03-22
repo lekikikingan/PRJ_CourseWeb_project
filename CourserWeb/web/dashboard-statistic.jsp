@@ -7,13 +7,15 @@
 --%>
 <%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ include file="header.jsp" %>
+
 <html>
 <head>
     <title>Admin Dashboard Statistic</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/mystyle.css">
 </head>
 <body>
+<li><a href="<%= request.getContextPath() %>/MainController?action=HOME">Home</a></li>
+<li><a href="<%= request.getContextPath() %>/MainController?action=logout">Logout</a></li>
 <div class="stats-page-container">
     <div class="stats-page-header">
         <h1>Statistics Dashboard</h1>

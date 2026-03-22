@@ -7,7 +7,7 @@
 <%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%> <%-- avoid errot font --%>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <%-- avoid errot font --%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@include file="header.jsp"%>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -15,7 +15,8 @@
         <title>JSP Page</title>
     </head>
     <body>
-
+    <li><a href="<%= request.getContextPath() %>/MainController?action=HOME">Home</a></li>
+    <li><a href="<%= request.getContextPath() %>/MainController?action=logout">Logout</a></li>
 
         <form action="MainController" method="post">
 

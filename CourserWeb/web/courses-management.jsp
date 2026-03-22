@@ -13,6 +13,8 @@
         <title>JSP Page</title>
     </head>
     <body>
+    <li><a href="<%= request.getContextPath() %>/MainController?action=HOME">Home</a></li>
+    <li><a href="<%= request.getContextPath() %>/MainController?action=logout">Logout</a></li>
     <c:if test="${not empty requestScope.ERROR}">
         <p style="color: red;">${requestScope.ERROR}</p>
     </c:if>
