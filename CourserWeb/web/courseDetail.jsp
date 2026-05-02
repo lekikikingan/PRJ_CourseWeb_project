@@ -23,7 +23,7 @@
 
     <div class="subject-list">
         <div class="subject-card">
-            <form action="MainController" method="post">
+            <form action="MainController" method="POST">
             <div class="subject-card-body">
 
                 <h2 class="subject-title"><c:out value="${course.title}"/></h2>
@@ -41,6 +41,10 @@
             <div class="subject-card-actions">
                 <input type="submit" value="enroll" name="action" class="btn-primary">
             </div>
+                <div class="subject-card-actions">
+                    <input type="submit" value="${course.price}" name="price" >
+                    <input type="submit" value="order" name="action" class="btn-primary">
+                </div>
             </form>
             <c:if test="${not empty requestScope.ERROR_MESSAGE}">
                 <p style="color: red;">${requestScope.ERROR_MESSAGE}</p>

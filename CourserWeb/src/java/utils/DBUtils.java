@@ -26,7 +26,7 @@ public class DBUtils {
   //      String url = "jdbc:sqlserver://localhost:1433;databaseName=" + DB_NAME;
 
         // url này là dùng để test bên mac
-        String url = "jdbc:sqlserver://192.168.100.38:1433;"
+        String url = "jdbc:sqlserver://192.168.2.165:1433;"
                 + "databaseName=" + DB_NAME + ";"
                 + "encrypt=true;" // Bật mã hóa
                 + "trustServerCertificate=true;";

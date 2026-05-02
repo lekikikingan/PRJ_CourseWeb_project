@@ -9,6 +9,14 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 
 public class OrderDAO {
+    Connection con;
+
+     public OrderDAO() {
+    }
+
+     public OrderDAO(Connection con) {
+        this.con = con;
+    }
 
     // Hàm nhận vào object Order, thực hiện Insert và trả về con số OrderID vừa tạo
     public int insertOrder(Order order) {
@@ -60,4 +68,22 @@ public class OrderDAO {
         }
         return false;
     }
+
+    public int insertOrder(int userID, double totalAmount){
+        String sql = "INSERT INTO Orders (UserID, TotalAmount, Currency, Status, CreatedAt) VALUES (?, ?, 'VND', 'Pending', GETDATE())";
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setInt(1, userID);
+            ps.setDouble(2, totalAmount);
+            ps.executeUpdate();
+            ResultSet rs = ps.getGeneratedKeys();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
 }
