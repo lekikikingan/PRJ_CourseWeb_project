@@ -2,6 +2,21 @@
 
 SkillForge is an online course registration and e-learning management platform built with Java Servlet/JSP (MVC2). Students can browse courses, register and track their enrollment, while admins manage courses, users, and view enrollment statistics from a dashboard.
 
+## Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Quick Start](#quick-start)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+- [Repository Structure](#repository-structure)
+  - [Architecture Overview](#architecture-overview)
+  - [Example API Endpoints](#example-api-endpoints)
+  - [Authentication (Session-based)](#authentication-session-based)
+  - [Environment Variables](#environment-variables)
+- [The GitHub Repository](#the-github-repository)
+  - [Developer Checklist](#developer-checklist)
+
 ## Features
 
 - **User Registration & Email Verification** – Sign up with an email/password account; a verification link is sent via Gmail SMTP before the account is activated.
@@ -44,7 +59,7 @@ SkillForge is an online course registration and e-learning management platform b
    git clone https://github.com/lekikikingan/PRJ_CourseWeb_project.git
    ```
 2. Dependencies
-   All required libraries are already included as JAR files under `lib/` (JDBC driver, JSTL, JavaMail, Gson, Activation).
+   All required libraries are already included as JAR files under `lib/` (JDBC driver, JSTL, JavaMail, Gson, Activation) — no package manager step is required.
 3. Database setup
    - Create a SQL Server database (the code expects the name `SkillForce2` by default).
    - Import the project's schema/seed data into that database.
